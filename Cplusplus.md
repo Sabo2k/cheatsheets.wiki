@@ -468,3 +468,277 @@ int main()
     cout << num; // Ausgabe: 23
 }
 ```
+
+# Funktionen
+
+## Funktionen
+- erlauben es dem Programmierer, eine größere Aufgabe in kleinere Einzelaufgaben aufzuteilen
+- Anweisungen werden nur einmal geschrieben und können an mehreren Stellen des Programms wiederverwendet werden
+- vermeiden Wiederholung von Code
+
+## Beispiel einer Funktion
+```c++
+void function()
+{
+    cout << "function was called!\n";
+}
+
+int main()
+{
+    function(); // Kontrolle wird an "function" übergeben
+    // hier weitermachen, wenn die Kontrolle zu main zurückkommt
+}
+```
+
+## Funtkionen überladen
+
+```c++
+/**
+ * Funktionen können mehrmals mit verschiedenen
+ * Datentypen definiert werden.
+ */
+
+void function()
+{
+    // irgendwas machen...
+}
+
+void function(int a)
+{
+    // irgendwas mit einem Integer machen
+}
+
+void function(char b)
+{
+    // irgendwas mit einem char machen
+}
+```
+
+# Standardfunktionen
+
+## cmath
+
+## Zufällige Zahlen erzeugen
+```c++
+#include <cstdlib>
+
+int player_throw = 1 + rand() % 6; // zufällige Zahl zwischen 1 und 6 erzeugen
+```
+
+# throw und catch
+
+```c++
+int main() try
+{
+    cout << "Hello World";
+}
+catch(exception &e)
+{
+    cout << e.what() << endl;
+    return -1;
+}
+```
+
+# Variablen
+
+## Globale und lokale Variablen
+
+- **global:** Auf die Variable kann von allen Funktionen zugegriffen werden
+- **lokal:** sind nur innerhalb der Funktion bekannt, in der sie deklariert wurden
+
+```c++
+int global_var = 5;
+
+int function(int param)
+{
+    param += global_var;
+    return param;
+}
+
+int main()
+{
+    int a = 2;
+
+    function(a);
+    cout << a << endl;
+}
+```
+
+## static Keyword
+```c++
+/**
+ * Die Variable a wird mit 1 initialisiert, wenn function zum
+ * ersten Mal aufgerufen wird. Die Funktion ändert ihren Wert 
+ * danach auf 2. Die Variable behält den Wert 2 in allen nach-
+ * folgenden Aufrufen bei: Sie wird nicht neu initialisiert, 
+ * nachdem sie erstellt wurde. D.h. der Initialisierungsteil 
+ * wird bei jedem nachfolgendem Aufruf von function zukünftig 
+ * ignoriert.
+ */
+
+void function()
+{
+    static int a = 1;
+    a = 2; // a bleibt von jetzt an bei jedem Aufruf 2
+}
+
+```
+
+## enum Keyword
+Mehrere ganze Zahlen können durch Bezeichner dargestellt werden.  
+Man sollte hierbei immer bei 0 anfangen!
+```c++
+enum Status { CONTINUE = 0, WON = 1, LOST = 2 };
+```
+# Arrays
+Ein Array ist eine Datenstruktur, die mehrere Datenelemente desselben Typs enthält (z.B. Integer oder Strings).
+
+Die zwei wichtigsten Arten sind:
+
+- **Array:** Behälter, der immer die gleiche Größe hat
+- **Vector:** Größe kann während der Programmausführung geändert werden
+
+
+## Beispiel eines Arrays
+Bei Arrays werden die Werte immer ab 0 nummeriert. D.h. bei einem Array mit 10 Werten, muss man auf sie mit dem Index 0-9 zugreifen.
+```c++
+#include <array>
+using namespace std;
+
+int main()
+{
+    array<int, 10> myArray;
+
+    // Alle Werte in myArray auf 0 setzen:
+    for(int i = 0; i <= myArray.size(); i++)
+    {
+        myArray[i] = 0;
+    }
+}
+```
+
+## Deklarationsmöglichkeiten eines Arrays
+```c++
+/**
+ * Erzeuge einen Array mit 5 Elementen. 
+ * Die Indexwerte sind 0, 1, 2, 3, 4.
+ * Die einzelnen Werte sind 10, 20 ..., 50
+ */ 
+array<int, 5> myArray = { 10, 20, 30, 40, 50 };
+
+/**
+ * Initialisiert das 1. Element explizit mit 0 und die
+ * restlichen 9 Elemente explizit mit 0
+ */
+array<int, 10> myNullArray = {0}; 
+```
+
+## Schleife über ein Array
+```c++
+array<int, 5> myArray = { 1, 2, 3, 4, 5 };
+
+/**
+ * Es wird über jedes Element in myArray durchgegangen.
+ * Dabei ist i stets der Index des "aktuellen" Elements 
+ */
+for(int i : myArray)
+{
+    cout << myArray[i] << endl;
+}
+```
+
+## Mehrdimensionale Arrays
+```c++
+// Erzeuge einen Array bestehend aus 2 Arrays
+array<array<int, 2>, 2> multiArray = { 1, 2, 3, 4 };
+```
+
+## Mehrdimensionales Array ausgeben
+```c++
+#include <iostream>
+#include <array>
+using namespace std;
+
+
+const int rows = 2; 
+const int columns = 3;
+
+
+int main()
+{
+    array< array < int, columns >, rows > a = { 1, 2, 3, 4, 5, 6 };
+    array< array < int, columns >, rows > b = { 1, 2, 3, 4, 5 };
+    array< array < int, columns >, rows > c = { 1, 2, 3 };
+    
+    cout << "Werte von a:" << endl;
+    printArray(a);
+
+    cout << "\nWerte von b:" << endl;
+    printArray(b);
+
+    cout << "\nWerte von c:" << endl;
+    printArray(c);
+}
+
+
+void printArray(const array< array < int, columns >, rows> & myArray)
+{
+    // Gehe durch die Zeilen:
+    for(auto& row : myArray)
+    {
+        // Gehe durch die Spaltenwerte der akt. Zeile:
+        for(auto& element : row)
+        {
+            cout << element << " ";
+        }
+        cout << endl;
+    }
+}
+```
+
+## Manipulation von Mehrdimensionalen Arrays
+```c++
+// Alle Werte einer Zeile auf 0 setzen:
+for(int i = 0; i < 4; i++)
+{
+    a[2][i] = 0;
+}
+
+// Alle Elemente aufsummieren:
+int sum = 0;
+for(auto& row : a)
+{
+    for(auto& element : row)
+    {
+        sum += element;
+    }
+}
+```
+
+
+# Vektoren
+
+```c++
+#include <vector>
+using namespace std;
+
+int main()
+{
+    vector<int> myVector = { 10, 20, 30 };
+
+    myVector.push_back(40); // 40 am Ende von myVector hinzufügen
+
+    cout << "Größe von myVector: " << myVector.size() << endl; // Größe beträgt nun 4
+    cout << myVector[3] << endl;
+
+    myVector.pop_back(); // Letztes Element entfernen
+}
+```
+
+# Map
+
+# Multimap
+
+# Set
+
+
