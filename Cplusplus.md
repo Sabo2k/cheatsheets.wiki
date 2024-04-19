@@ -1,13 +1,13 @@
-# Allgemeines
-- 1979 als Erweiterung von C entwickelt
-- Ergänzungen:
-    - objektorientiertes Programmieren
+# Allgemein
+- C++ wurde 1979 als Erweiterung von C entwickelt
+- ergänzt C um:
+    - Objektorientierung
     - generische Programmierung
 
-C++ Programme sind aufgebaut aus Teilen, die "Funktionen" und "Klassen" genannt werden. Die C++ Standardbibliothek bildet dabei eine reichhaltige Sammlung von existierenden Funktionen und Klassen, die in neuen Anwendungen wiederverwenbar sind.
+C++ Programme sind aufgebaut aus Teilen, die "Funktionen" und "Klassen" genannt werden. 
+Die C++ Standardbibliothek bildet dabei eine reichhaltige Sammlung von existierenden Funktionen und Klassen, die in neuen Anwendungen wiederverwenbar sind.
 
-# Entwicklung von C++ Programmen
-6 Phasen:
+### Entwicklungsphasen
 1. **Editieren:** Programmierer schreibt Quellcode mit Befehlen und speichert ihn in Textform
 2. **Präprozessor:** Ergänzung und Ersetzung auf Textebene
 3. **Compiler:** Übersetzung d. Quellcodes in Maschinensprache und Erstellung einer Objektdatei
@@ -15,8 +15,7 @@ C++ Programme sind aufgebaut aus Teilen, die "Funktionen" und "Klassen" genannt 
 5.**Laden:** Programm: wird auf Arbeitsspeicher übertragen
 6. **Ausführen:** Das Programm führt die Befehle aus
 
-
-# Datentypen
+### Datentypen
 - **bool:** true oder false
 - **short:** Mindestbereich ist -32.768 bis +32.767
 - **long:** Mindestbereich ist zwischen -2.147.483.648 bis +2.147.483.647 
@@ -28,10 +27,9 @@ C++ Programme sind aufgebaut aus Teilen, die "Funktionen" und "Klassen" genannt 
 - **size_t:** Ganzzahlige Nummer ohne Vorzeichen
 
 # Bedingungen
-
 ### if Auswahlanweisung
 ```c++
-if(Bedingung)
+if(Bedingung) 
 {
     Anweisung;
 }
@@ -39,11 +37,11 @@ if(Bedingung)
 
 ### if...else Zweifachanweisung
 ```c++
-if(Bedingung)
+if(Bedingung) 
 {
     Anweisung;
 }
-else
+else 
 {
     Anweisung;
 }
@@ -59,11 +57,11 @@ cout << (a > 10 ? "Zahl ist größer als 10" : "Zahl ist kleiner als 10");
 
 ### Geschachtelte Anweisung
 ```c++
-if(studentGrade >= 50)
+if(studentGrade >= 50) 
 {
     cout << "Bestanden";
 }
-else if(studentGrade == 0)
+else if(studentGrade == 0) 
 {
     cout << "Durchgefallen";
 }
@@ -97,9 +95,9 @@ switch(number)
 
 # Schleifen
 
-### while Schleife
+### while
+Eine Aktion wird wiederholt, solange die Bed. wahr ist
 ```c++
-// Eine Aktion wird wiederholt, solange die Bed. wahr ist
 int product = 1;
 
 while(product <= 1000)
@@ -108,7 +106,7 @@ while(product <= 1000)
 }
 ```
 
-### for Schleife
+### for
 ```c++
 for(Initialisierung; Schleifenbedingung; Inkrementierung)
 {
@@ -116,7 +114,7 @@ for(Initialisierung; Schleifenbedingung; Inkrementierung)
 }
 ```
 
-### Endlosschleifen
+### Endlosschleife
 ```c++
 for(;;)
 {
@@ -152,13 +150,8 @@ for(i = 0; i <= 10; i++)
 ```
 
 ### do...while
+funktioniert wie while, testet jedoch die Bedingung, nachdem der Schleifenkörper ausgeführt wurde.
 ```c++
-/** 
- * funktioniert wie while Anweisung, testet jedoch
- * die Bedingung, nachdem der Schleifenkörper 
- * ausgeführt wurde!
- */
-
 do
 {
     Anweisung;
@@ -167,30 +160,24 @@ while(Bedingung)
 ```
 
 # Zeiger
-Ein Zeiger ist eine Variable, die die Adresse einer anderen Variable im Speicher d. Computers enthält. 
+Ein Zeiger ist eine Variable, die die Adresse einer anderen Variable im Speicher des Computers enthält. 
 Es ist eine Methode, um einen zweiten Namen für eine Variable zu definieren.
 
 ### Beispiel
-
 ```c++
 int a = 5;
 int* zeiger;
 zeiger = &a;
 ```
 
-- Die erste Zeile besagt: "Gehe los und finde 1 Byte große Speicherzelle im Speicher, weise ihr den Namen a zu und initialisiere sie mit 5."
-- Die nächste Zeile besagt: "Gehe los und finde eine Speicherzelle im Speicher, die groß genug ist, um die Adresse einer Integer-Variable aufzunehmen und weise ihr den Namen zeiger zu."
-- Die dritte Zeile besagt: "Weise der Variable zeiger die Adresse von a zu."
+- Die erste Zeile besagt: "Finde eine 1 Byte große Speicherzelle im Speicher, weise ihr den Namen a zu und initialisiere sie mit 5"
+- Die nächste Zeile besagt: "Finde eine Speicherzelle im Speicher, die groß genug ist, um die Adresse einer Integer-Variable aufzunehmen und weise ihr den Namen zeiger zu"
+- Die dritte Zeile besagt: "Weise der Variable zeiger die Adresse von a zu"
 
 
 ### Zugriff auf die Originalvariable
+Mit Hilfe von Zeigern können wir auch auf die Originalvariable indirekt zugreifen und sie manipulieren.
 ```c++
-/**
- * Mit Hilfe von Zeigern können wir auch auf die
- * Originalvariable indirekt zugreifen und sie
- * manipulieren
- */
-
 int a = 5;
 int* zeiger = &a;
 
@@ -207,15 +194,14 @@ cout << *zeiger << endl;
 cout << a << endl; // Ausgabe: 42
 ```
 
-# Wichtigste Stringfunktionen
+# Stringfunktionen
 
 ### assign
-- weist dem String einen anderen String zu
-
+weist dem String einen anderen String zu
 ```c++
 string str1 = "Hamster";
-
 string str2;
+
 str2.assign(str1);
 
 string str3("Hamster"); // weitere Möglichkeit zur Zuweisung von Strings
@@ -229,7 +215,7 @@ cout << str.at(3); // Ausgabe: l
 ```
 
 ### length und size
-- gibt die Länge des Strings als Anzahl der zeichen zurück
+gibt die Länge des Strings als Anzahl der zeichen zurück
 
 ```c++
 string str = "1234";
@@ -238,15 +224,13 @@ cout << str.size();   // Ausgabe: 4
 ```
 
 ### substr
-- Holt einen bestimmten String aus einem anderen String
+- holt einen bestimmten String aus einem anderen String
 - Parameter 1: Startposition
 - Parameter 2: Länge d. gewünschten Teilstrings
 
 ```c++
 string str;
-
 str = "012345WICHTIG";
-
 cout << str.substr(6, 7); // Ausgabe: WICHTIG
 ```
 
@@ -263,8 +247,7 @@ cout << str2 << endl; // Ausgabe: Apfel
 ```
 
 ### find
-- sucht einen String in einem anderen String 
-- gibt Anfangsposition im String zurück 
+sucht einen String in einem anderen String und gibt Anfangsposition im String zurück 
 ```c++
 string str = "1234HALLO";
 cout << str.find("HALLO") << endl; // Ausgabe: 5
@@ -279,21 +262,19 @@ cout << str.rfind("012345", 5); // Ausgabe: 11
 ### find_first_of
 ```c++
 string str = "aeiou xyz lmnop";
-
 cout << str.find_first_of("pl") << endl;    // Ausgabe: 10
 cout << str.find_first_of("lmnop") << endl; // Ausgabe: 3 
 ```
 
 ### find_last_of
-- sucht nach Position d. letzten Auftritts eines Zeichens aus dem Argumentstring und gibt dessen Position zurück
-
+sucht nach Position des letzten Auftritts eines Zeichens aus dem Argumentstring und gibt dessen Position zurück
 ```c++
 string str = "aeiou xyz lmnop";
 cout << str.find_last_of("pl") << endl; // Ausgabe: 10
 ```
 
 ### count
-- Zählt die Anzahl an Vorkommnisse eines best. Zeichens in einem String
+zählt die Anzahl an Vorkommnisse eines best. Zeichens in einem String
 
 ```c++
 string str = "Hallooo";
@@ -346,7 +327,7 @@ cout << str << endl; // Ausgabe: HelloWorld
 ```
 
 ### replace
-- ersetzt einen String oder ein Zeichen durch einen anderen String oder ein Zeichen
+ersetzt einen String oder ein Zeichen durch einen anderen String oder ein Zeichen
 ```c++
 string str = "12345,43";
 replace(str.begin(), str.end(), ',', '.'); // Ersetzt alle ',' durch '.'
@@ -372,20 +353,20 @@ transform(str.begin(), str.end(), str.begin(),
 ```
 
 ### to_string
-Mit ```to_string``` können Integer zu Strings umgewandelt werden.
+kann Integer zu Strings umgewandeln
 ```c++
 string str = to_string(42);
 ```
 
 ### stoi
-Mit ```stoi``` können Strings zu Integern umgewandelt werden.
+kann Strings zu Integern umgewandeln
 ```c++
 string str = "42";
 int num = stoi(str);
 ```
 
 ### stod
-Mit ```stod``` können Strings zu Doubles umgewandelt werden.
+kann Strings zu Doubles umgewandeln
 ```c++
 string str = "42.05";
 double num = stod(str);
@@ -472,7 +453,7 @@ int main()
 # Funktionen
 
 ### Funktionen
-- erlauben es dem Programmierer, eine größere Aufgabe in kleinere Einzelaufgaben aufzuteilen
+- ermöglichen es, eine größere Aufgabe in kleinere Einzelaufgaben aufzuteilen
 - Anweisungen werden nur einmal geschrieben und können an mehreren Stellen des Programms wiederverwendet werden
 - vermeiden Wiederholung von Code
 
@@ -491,13 +472,8 @@ int main()
 ```
 
 ### Funtkionen überladen
-
+Funktionen können mehrmals mit verschiedenen Datentypen Datentypen definiert werden
 ```c++
-/**
- * Funktionen können mehrmals mit verschiedenen
- * Datentypen definiert werden.
- */
-
 void function()
 {
     // irgendwas machen...
@@ -505,7 +481,7 @@ void function()
 
 void function(int a)
 {
-    // irgendwas mit einem Integer machen
+    // irgendwas mit einem int machen
 }
 
 void function(char b)
@@ -526,7 +502,6 @@ int player_throw = 1 + rand() % 6; // zufällige Zahl zwischen 1 und 6 erzeugen
 ```
 
 ### throw und catch
-
 ```c++
 int main() try
 {
@@ -543,7 +518,7 @@ catch(exception &e)
 
 ### Globale und lokale Variablen
 
-- **global:** Auf die Variable kann von allen Funktionen zugegriffen werden
+- **global:** auf die Variable kann von allen Funktionen zugegriffen werden
 - **lokal:** sind nur innerhalb der Funktion bekannt, in der sie deklariert wurden
 
 ```c++
@@ -558,30 +533,19 @@ int function(int param)
 int main()
 {
     int a = 2;
-
     function(a);
     cout << a << endl;
 }
 ```
 
 ### static
+Im folgenden Beispiel wird die Variable a wird mit 1 initialisiert, wenn ```function``` zum ersten Mal aufgerufen wird. Die Funktion ändert ihren Wert danach auf 2. Die Variable behält den Wert 2 in allen nachfolgenden Aufrufen bei: Sie wird nicht neu initialisiert, nachdem sie erstellt wurde. D.h. der Initialisierungsteil wird bei jedem nachfolgendem Aufruf von function zukünftig ignoriert.
 ```c++
-/**
- * Die Variable a wird mit 1 initialisiert, wenn function zum
- * ersten Mal aufgerufen wird. Die Funktion ändert ihren Wert 
- * danach auf 2. Die Variable behält den Wert 2 in allen nach-
- * folgenden Aufrufen bei: Sie wird nicht neu initialisiert, 
- * nachdem sie erstellt wurde. D.h. der Initialisierungsteil 
- * wird bei jedem nachfolgendem Aufruf von function zukünftig 
- * ignoriert.
- */
-
 void function()
 {
     static int a = 1;
     a = 2; // a bleibt von jetzt an bei jedem Aufruf 2
 }
-
 ```
 
 ## enum
@@ -594,12 +558,12 @@ enum Status { CONTINUE = 0, WON = 1, LOST = 2 };
 # Arrays
 Ein Array ist eine Datenstruktur, die mehrere Datenelemente desselben Typs enthält (z.B. Integer oder Strings).
 
-Die zwei wichtigsten Arten sind:
+Die 2 wichtigsten Arten sind:
 
 - **Array:** Behälter, der immer die gleiche Größe hat
 - **Vector:** Größe kann während der Programmausführung geändert werden
 
-### Beispiel eines Arrays
+### Beispiel
 Bei Arrays werden die Werte immer ab 0 nummeriert. D.h. bei einem Array mit 10 Werten, muss man auf sie mit dem Index 0-9 zugreifen.
 ```c++
 #include <array>
@@ -617,19 +581,14 @@ int main()
 }
 ```
 
-### Deklarationsmöglichkeiten eines Arrays
+### Deklarationsmöglichkeiten
+Erzeuge einen Array mit 5 Elementen. Die Indexwerte sind 0, 1, 2, 3, 4. Die einzelnen Werte sind 10, 20 ..., 50
 ```c++
-/**
- * Erzeuge einen Array mit 5 Elementen. 
- * Die Indexwerte sind 0, 1, 2, 3, 4.
- * Die einzelnen Werte sind 10, 20 ..., 50
- */ 
 array<int, 5> myArray = { 10, 20, 30, 40, 50 };
+```
 
-/**
- * Initialisiert das 1. Element explizit mit 0 und die
- * restlichen 9 Elemente explizit mit 0
- */
+Initialisiert das 1. Element explizit mit 0 und die restlichen 9 Elemente explizit mit 0
+```c++
 array<int, 10> myNullArray = {0}; 
 ```
 
@@ -973,7 +932,6 @@ class MyInt
 int main()
 {
     MyInt zahl(202); // Konstruktor
-
     cout << zahl(10); // Ausgabe 8 in dezimal
     cout << zahl(2);  // Ausgabe 8 in binär
 }
@@ -1051,8 +1009,8 @@ class Unrelated
         void doSomething()
         {
             this->super.myPublicInt = 1;    // OK
-            this->super.myPrivateInt = 1;   // funktioniert nicht
             this->super.myProtectedInt = 1; // funktioniert nicht
+            this->super.myPrivateInt = 1;   // funktioniert nicht
         }
 };
 ```
@@ -1099,7 +1057,9 @@ class Springer : public Figur
 ```
 
 ### rein virtuelle Funktionen
-Rein virutelle Funktionen haben an sich keine Implementierung und müssen in den Subklassen jeweils überschrieben werden. Rein virtuelle Funktionen setzen also voraus, dass abgeleitete Klassen Funktionen auf eine spezielle Art benutzen. Klassen mit rein virteullen Funktionen werden auch **abstrakte Klassen** genannt. 
+Rein virutelle Funktionen haben an sich keine Implementierung und müssen in den Subklassen jeweils überschrieben werden. 
+Rein virtuelle Funktionen setzen also voraus, dass abgeleitete Klassen Funktionen auf eine spezielle Art benutzen. 
+Klassen mit rein virteullen Funktionen werden auch **abstrakte Klassen** genannt. 
 
 Im Schach bewegt sich bspw. ein Bauer anders als ein Springer.
 
