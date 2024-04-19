@@ -11,7 +11,7 @@
 - **$_SESSION**: Muss man selbst anlegen (in dem Moment wo php fertig ist, wird der Inhalt dieses Arrays gespeichert → Beim nächsten Mal wird dieses Array "restauriert" nachdem man ```session_start()``` aufruft)
 
 # PHP Seitenklassen
-![](klassendiagramm.png)
+![Klassendiagramm](https://github.com/Sabo2k/cheatsheets/blob/master/images/php/klassendiagramm.png)
 
 ## **Page**
 - verwaltet Datenbankanbindung
@@ -43,19 +43,24 @@
 - Schreiben dieser Daten in die Datenbank   
 
 ## **Wie reagiert PHP auf isset()?**
-⚠ IMMER MIT ```isset()``` VARIABLEN PRÜFEN (V.A. bei POST und GET) ⚠   
+>💡Tipp: Immer mit ```isset()``` Variablen auf null prüfen (v.a. bei POST und GET)   
 
-</br>
 Die Variable ```$NotExisting``` existiert nicht:
 
 ```php
-if(!isset($NotExisting)) {...} // funktioniert
+if(!isset($NotExisting)) // funktioniert
+{
+   ...
+} 
 ```
 
 ```php
-if($NotExisting) {...} // wirft eine Warnung in Form eines Notice in HTML-Output
-// führt then-Zweig NICHT aus
-// und macht weiter
+if($NotExisting) // wirft eine Warnung in Form eines Notice in HTML-Output
+{
+   // führt then-Zweig NICHT aus
+   ...
+} 
+
 ```
 
 ```php
@@ -115,8 +120,11 @@ $myHTML = htmlspecialchars($myHTML); // ersetzt alle Zeichen durch nicht ausfüh
 
 Ohne Cookies: 
 ```html
-<input type="hidden" 
- name="SessionID" value="081512345678">
+<input 
+  type="hidden" 
+  name="SessionID" 
+  value="081512345678"
+/>
 ```
 
 ## **Cookies**
@@ -153,7 +161,7 @@ if(isset($_COOKIE["SessionID"]))
 ### beim (erfolgreichen) Login
 ```php
 session_start();
-if (isset($_POST['Username']) && preg_match(...))
+if(isset($_POST['Username']) && preg_match(...))
 {
      $_SESSION["User"] = $_POST['Username'];
      $_SESSION['LastAccess'] = time();
