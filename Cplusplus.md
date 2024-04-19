@@ -471,12 +471,12 @@ int main()
 
 # Funktionen
 
-## Funktionen
+### Funktionen
 - erlauben es dem Programmierer, eine größere Aufgabe in kleinere Einzelaufgaben aufzuteilen
 - Anweisungen werden nur einmal geschrieben und können an mehreren Stellen des Programms wiederverwendet werden
 - vermeiden Wiederholung von Code
 
-## Beispiel einer Funktion
+### Beispiel einer Funktion
 ```c++
 void function()
 {
@@ -490,7 +490,7 @@ int main()
 }
 ```
 
-## Funtkionen überladen
+### Funtkionen überladen
 
 ```c++
 /**
@@ -516,16 +516,16 @@ void function(char b)
 
 # Standardfunktionen
 
-## cmath
+### cmath
 
-## Zufällige Zahlen erzeugen
+### Zufällige Zahlen erzeugen
 ```c++
 #include <cstdlib>
 
 int player_throw = 1 + rand() % 6; // zufällige Zahl zwischen 1 und 6 erzeugen
 ```
 
-# throw und catch
+### throw und catch
 
 ```c++
 int main() try
@@ -541,7 +541,7 @@ catch(exception &e)
 
 # Variablen
 
-## Globale und lokale Variablen
+### Globale und lokale Variablen
 
 - **global:** Auf die Variable kann von allen Funktionen zugegriffen werden
 - **lokal:** sind nur innerhalb der Funktion bekannt, in der sie deklariert wurden
@@ -564,7 +564,7 @@ int main()
 }
 ```
 
-## static Keyword
+### static
 ```c++
 /**
  * Die Variable a wird mit 1 initialisiert, wenn function zum
@@ -584,12 +584,13 @@ void function()
 
 ```
 
-## enum Keyword
+## enum
 Mehrere ganze Zahlen können durch Bezeichner dargestellt werden.  
 Man sollte hierbei immer bei 0 anfangen!
 ```c++
 enum Status { CONTINUE = 0, WON = 1, LOST = 2 };
 ```
+
 # Arrays
 Ein Array ist eine Datenstruktur, die mehrere Datenelemente desselben Typs enthält (z.B. Integer oder Strings).
 
@@ -598,8 +599,7 @@ Die zwei wichtigsten Arten sind:
 - **Array:** Behälter, der immer die gleiche Größe hat
 - **Vector:** Größe kann während der Programmausführung geändert werden
 
-
-## Beispiel eines Arrays
+### Beispiel eines Arrays
 Bei Arrays werden die Werte immer ab 0 nummeriert. D.h. bei einem Array mit 10 Werten, muss man auf sie mit dem Index 0-9 zugreifen.
 ```c++
 #include <array>
@@ -617,7 +617,7 @@ int main()
 }
 ```
 
-## Deklarationsmöglichkeiten eines Arrays
+### Deklarationsmöglichkeiten eines Arrays
 ```c++
 /**
  * Erzeuge einen Array mit 5 Elementen. 
@@ -633,7 +633,7 @@ array<int, 5> myArray = { 10, 20, 30, 40, 50 };
 array<int, 10> myNullArray = {0}; 
 ```
 
-## Schleife über ein Array
+### Schleife über ein Array
 ```c++
 array<int, 5> myArray = { 1, 2, 3, 4, 5 };
 
@@ -647,22 +647,20 @@ for(int i : myArray)
 }
 ```
 
-## Mehrdimensionale Arrays
+### Mehrdimensionale Arrays
 ```c++
 // Erzeuge einen Array bestehend aus 2 Arrays
 array<array<int, 2>, 2> multiArray = { 1, 2, 3, 4 };
 ```
 
-## Mehrdimensionales Array ausgeben
+### Mehrdimensionales Array ausgeben
 ```c++
 #include <iostream>
 #include <array>
 using namespace std;
 
-
 const int rows = 2; 
 const int columns = 3;
-
 
 int main()
 {
@@ -680,7 +678,6 @@ int main()
     printArray(c);
 }
 
-
 void printArray(const array< array < int, columns >, rows> & myArray)
 {
     // Gehe durch die Zeilen:
@@ -696,7 +693,7 @@ void printArray(const array< array < int, columns >, rows> & myArray)
 }
 ```
 
-## Manipulation von Mehrdimensionalen Arrays
+### Manipulation von Mehrdimensionalen Arrays
 ```c++
 // Alle Werte einer Zeile auf 0 setzen:
 for(int i = 0; i < 4; i++)
@@ -740,5 +737,3 @@ int main()
 # Multimap
 
 # Set
-
-
