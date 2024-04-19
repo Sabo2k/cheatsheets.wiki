@@ -75,16 +75,12 @@ h1 {
 ## **Einbindung von CSS in HTML <a name="einbindung"></a>** 
 
 #### "extern" in eigener CSS-Datei
-```css
-<link rel="stylesheet" type="text/css"
-                       href="datei.css" />
-```
-
-#### eingebettet in HTML (```<head>```)
-```css
-<style>
-   /*...Style-Sheet-Definitionen...*/
-</style>
+```html
+<link 
+    rel="stylesheet" 
+    type="text/css"
+    href="datei.css"
+/>
 ```
 
 ## **Ausgabemedien <a name="ausgabemedien"></a>**
@@ -133,18 +129,40 @@ h1 {
 ## **Standart-Formate modifizieren <a name="standardformatemodifizieren"></a>**
 
 ```css
-p  { border: 0.1em solid black;
-     font-family:Calibri, Helvetica; }
-h3 { text-align: center; color:#AABBCC; }
-*  { color:green; } /* Wildcard gilt für alle Tags */
-ul { list-style:none; } /* verbirgt die Aufzählungspunkte */ 
+p {
+     border: 0.1em solid black;
+     font-family: Calibri, Helvetica;
+}
+
+h3 {
+     text-align: center;
+     color: #AABBCC;
+}
+
+/* Wildcard gilt für alle Tags */
+* {
+     color: green;
+}
+
+/* verbirgt die Aufzählungspunkte */
+ul {
+     list-style: none;
+}
 ```
 
 ## **Standart-Formate kontextabhängig <a name="standardformatekontextabhängig"></a>**
 
 ```css
-h1    { color:red; }
-h1 em { color:blue; font-weight:normal; } /*h1 em = verschachtelt (Überschrift wird plötzlich blau und kursiv*/
+h1 {
+     color: red;
+}
+
+h1 em {
+     color: blue;
+     font-weight: normal;
+}
+
+/*h1 em = verschachtelt (Überschrift wird plötzlich blau und kursiv*/
 ```
 
 ```html
@@ -154,23 +172,35 @@ h1 em { color:blue; font-weight:normal; } /*h1 em = verschachtelt (Überschrift 
 ## **Klassenzugriff mit .<class_name> <a name="klassenzugriff"></a>**
 
 ```css
-.Warnung { color:#DC0081 }
-.Zitat { color:#00DFCA }
+.Warnung {
+     color: #DC0081
+}
+
+.Zitat {
+     color: #00DFCA
+}
 ```
 
 ```html
 <p class="Hinweis">beachten Sie bitte</p>
 <p class="Fussnote">das nur am Rande</p>
 <p class="Warnung">Achtung! Aufpassen!</p>
-<blockquote class="Zitat">des Pudels Kern
+<blockquote class="Zitat">
+   des Pudels Kern
 </blockquote>
 ````
 ## **Zugriff per id mit ```#``` <a name="idzugriff"></a>**
 
 ### Definition in CSS:
 ```css
-#Block1 { font-weight:bold; font-style:italic; }
-#Hotw3  { text-decoration:underline; }
+#Block1 {
+     font-weight: bold;
+     font-style: italic;
+}
+
+#Hotw3 {
+     text-decoration: underline;
+}
 ```
 
 ### Anwendung in HTML:
@@ -184,16 +214,44 @@ h1 em { color:blue; font-weight:normal; } /*h1 em = verschachtelt (Überschrift 
 Beispie: Ein Link hat üblicherweise versch. Farben (blau, dann nach draufklicken dann lila). 
 
 ```css
-a:link    { color:blue; }   /* normaler Link */
-a:visited { color:green; }  /* bereits besucht */
-a:active  { color:red; }    /* gerade angeklickt */
-a:hover   { color:yellow; } /* unter dem Mauszeiger */
-a:focus   { color:black; }  /* mit Tastatur angewählt */
+a:link {
+     color: blue;
+}
+
+/* normaler Link */
+a:visited {
+     color: green;
+}
+
+/* bereits besucht */
+a:active {
+     color: red;
+}
+
+/* gerade angeklickt */
+a:hover {
+     color: yellow;
+}
+
+/* unter dem Mauszeiger */
+a:focus {
+     color: black;
+}
+
+/* mit Tastatur angewählt */
 ```
 
 ```css
-p:first-line   { font-weight:bold; }
-p:first-letter { font-size:large; color:red; } /*macht 1. Buchstaben riesig*/
+p:first-line {
+     font-weight: bold;
+}
+
+p:first-letter {
+     font-size: large;
+     color: red;
+}
+
+/*macht 1. Buchstaben riesig*/
 ```
 
 ## **Weitere Selektoren <a name="selektoren"></a>**
@@ -273,8 +331,10 @@ no-repeat
 Beispiel:
 
 ```css
-.content2 { background-image:url(mein_bild.jpg);
-            background-position: center center; }
+.content2 {
+     background-image: url(mein_bild.jpg);
+     background-position: center center;
+}
 ```
 
 ### **Platzierung und Tiefenstaffelung**
@@ -449,9 +509,19 @@ Output:
 ```
 
 ```css
-.barrierefrei {display: none}; /*normalerweise versteckt*/
-@media braille, speech { /*für speech, braille*/
-      .barrierefrei {display: block;} /*sichtbar*/
+.barrierefrei {
+     display: none
+}
+/*normalerweise versteckt*/
+
+@media braille, speech {
+
+     /*für speech, braille*/
+     .barrierefrei {
+          display: block;
+     }
+
+     /*sichtbar*/
 }
 ```
 
