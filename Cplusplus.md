@@ -713,7 +713,7 @@ for(auto& row : a)
 ```
 
 
-# Vektoren
+### Vektoren
 
 ```c++
 #include <vector>
@@ -732,8 +732,498 @@ int main()
 }
 ```
 
-# Map
+### Map
 
-# Multimap
+### Multimap
 
-# Set
+### Set
+
+# Klassen
+
+Klassen stellen eine Art dar, Dinge aus der realen Welt in Computerprogrammen darzustellen. 
+Eine Klasse kann mit Hilfe von Attributen und Funktionen definiert werden. 
+
+### Beispiel
+Pokemon.h
+```c++
+#include <iostream>
+#include <string>
+using namespace std;
+
+#ifndef POKEMON_H
+#define POKEMON_H
+
+class Pokemon
+{
+    public:
+        Pokemon(); // Standardkonstruktor
+        Pokemon(string name, int kp, int attack, int defence, int speed); // Konstruktor
+        ~Pokemon(); // Destruktor
+        void printName();
+
+    private:
+        string name;
+        int kp;
+        int attack;
+        int defence;
+        int speed;
+};
+
+#endif
+```
+Pokemon.cpp
+```c++
+#include "Pokemon.h"
+Pokemon::Pokemon()
+{
+    this->name = "Unknown";
+    this->kp = 0;
+    this->attack = 0;
+    this->defence = 0;
+    this->speed = 0;
+}
+
+Pokemon::Pokemon(string name, int kp, int attack, int defence, int speed)
+{
+    this->name = name;
+    this->kp = kp;
+    this->attack = attack;
+    this->defence = defence;
+    this->speed = speed;
+}
+
+Pokemon::~Pokemon()
+{
+    cout << "Objekt wird durch Destruktor gelöscht.\n";
+}
+
+void Pokemon::printName()
+{
+    cout << this->name << endl;
+}
+```
+
+main.cpp
+```c++
+int main()
+{
+    Pokemon glumanda("Glumanda", 20, 5, 5, 7);
+    Pokemon schiggy("Schiggy", 19, 7, 4, 8);
+    Pokemon bisasam("Bisasam", 15, 8, 7, 5);
+
+    glumanda.printName();
+}
+```
+
+### Setter und Getter
+
+Normalerweise werden für die einzelnen Attribute in Klassen, jeweils Funktionen geschrieben, mit denen man das jeweilige Attribut manipulieren und holen kann. Diese werden als Setter und Getter bezeichnet.
+
+Es wird empfohlen, bei Funktionen, die nichts am Objekt verändern ein ```const``` hinter der Funktion hinzuschreiben.
+
+```c++
+class Person
+{
+    private:
+        string name;
+        string geschlecht;
+        int alter;
+        int iq;
+    
+    public:
+        void setName(string name)
+        {
+            this->name = name;
+        }
+
+        string getName() const
+        {
+            return this->name;
+        }
+
+        // usw. für alle anderen private Attribute
+};
+```
+
+### Kopier-Konstruktor
+
+Person.h
+```c++
+class Person
+{
+    public:
+        Person();
+        Person(string name);
+        Person(const Person &person); // Kopierkonstruktor
+    
+        string name;
+};
+```
+
+Person.cpp
+
+```c++
+Person::Person()
+{
+    this->name = "";
+}
+
+Person::Person(string name)
+{
+    this->name = name;
+}
+
+Person::Person(const Person &person)
+{
+    this->name = person.name;
+}
+```
+
+main.cpp
+```c++
+int main()
+{
+    Person sam("Sam");
+    Person samCopy(sam);
+}
+```
+
+# Operatorüberladung
+
+### Ausgabeoperator überladen
+```c++
+#include <iostream>
+#include <string>
+using namespace std;
+
+class Person
+{
+    private:
+        string name;
+        string geschlecht;
+        int alter;
+        int iq;
+    
+    public:
+        friend ostream& operator<<(ostream& os, const Person& person);
+        friend istream& operator>>(istream& is, Person& person);
+};
+```
+
+```c++
+#include <iostream>
+#include <sstream>
+
+ostream& operator<<(ostream& os, const Person& obj)
+{
+    os << person.name << " " << person.geschlecht << " " << endl;
+    return os;
+}
+
+istream& operator>>(istream& is, Person& person)
+{
+    is >> person.name >> person.geschlecht;
+    return is;
+}
+
+int main()
+{
+    Person person();
+    cin >> person;
+    cout << person;
+}
+```
+
+### Klammeroperator überladen
+```c++
+class MyInt
+{
+    public:
+        MyInt(const int z)
+        {
+            this->z = z;
+        }
+
+        string operator()(int basis)
+        {
+            string returnTmp;
+            if(basis == 10)
+            {
+                returnTmp += this->z + '0';
+            }
+            else if(basis == 2) // Umrechnung zur Basis 2
+            {
+                int tmp = this->z; // Kopie der Zahl
+
+                while(tmp > 0)
+                {
+                    cout << tmp % 2 + '0';
+                    tmp /= 2;
+                }
+            }
+            return returnTmp;
+        }
+
+    private:
+        int z;
+};
+```
+
+```c++
+int main()
+{
+    MyInt zahl(202); // Konstruktor
+
+    cout << zahl(10); // Ausgabe 8 in dezimal
+    cout << zahl(2);  // Ausgabe 8 in binär
+}
+
+```
+
+# Vererbung
+
+### public Vererbung
+Alle public Attribute der Superklasse sind auch public Attribute der Subklasse. Die Subklasse "erbt" also alle Attribute und Funktionen der Superklasse, die public sind. 
+```c++
+class Figur
+{
+    public:
+        string farbe;
+        int punktzahl;
+
+        void doSomething();
+};
+
+class Bauer : public Figur // Ein Bauer ist eine Figur
+{
+    public:
+        Bauer();
+};
+
+class Springer : public Figur // Ein Springer ist eine Figur
+{
+    public: 
+        Springer();
+};
+```
+
+```c++
+int main()
+{
+    Bauer bauer1();
+    bauer1.farbe = "schwarz";
+    bauer1.doSomething();
+}
+```
+
+### protected Vererbung
+```c++
+class Superklasse
+{
+    public:
+        int myPublicInt;
+
+    private:
+        int myPrivateInt;
+
+    protected:
+        int myProtectedInt;
+};
+
+
+class Subklasse : public Superklasse
+{
+    public:
+        void function()
+        {
+            this->myPublicInt = 1;    // OK
+            this->myProtectedInt = 1; // OK
+            this->myPrivateInt = 1;   // funktioniert nicht
+        }
+};
+
+class Unrelated
+{
+    private:
+        Superklasse super;
+    
+    public:
+        void doSomething()
+        {
+            this->super.myPublicInt = 1;    // OK
+            this->super.myPrivateInt = 1;   // funktioniert nicht
+            this->super.myProtectedInt = 1; // funktioniert nicht
+        }
+};
+```
+
+# Polymorphie
+
+### virtual
+```c++
+class Figur
+{
+    public:
+        string farbe;
+        int punktzahl;
+
+        virtual void move()
+        {
+            cout << "Ich bin eine Figur! Ich bewege mich!";
+            // Bewegen wie eine Figur...
+        }
+};
+
+class Bauer : public Figur
+{
+    public:
+        Bauer();
+
+        void move()
+        {
+            cout << "Ich bin ein Bauer! Ich bewege mich!";
+            // Bewegen wie ein Bauer...
+        }
+};
+
+class Springer : public Figur
+{
+    public: 
+        Springer();
+        void move()
+        {
+            cout << "Ich bin ein Springer! Ich bewege mich!";
+            // Bewegen wie ein Springer...
+        }
+};
+```
+
+### rein virtuelle Funktionen
+Rein virutelle Funktionen haben an sich keine Implementierung und müssen in den Subklassen jeweils überschrieben werden. Rein virtuelle Funktionen setzen also voraus, dass abgeleitete Klassen Funktionen auf eine spezielle Art benutzen. Klassen mit rein virteullen Funktionen werden auch **abstrakte Klassen** genannt. 
+
+Im Schach bewegt sich bspw. ein Bauer anders als ein Springer.
+
+```c++
+class Figur
+{
+    public:
+        string farbe;
+        int punktzahl;
+
+        virtual void move() = 0;
+};
+
+class Bauer : public Figur
+{
+    public:
+        Bauer();
+
+        void move()
+        {
+            cout << "Ich bin ein Bauer! Ich bewege mich!";
+            // Bewegen wie ein Bauer...
+        }
+};
+
+class Springer : public Figur
+{
+    public: 
+        Springer();
+        void move()
+        {
+            cout << "Ich bin ein Springer! Ich bewege mich!";
+            // Bewegen wie ein Springer...
+        }
+};
+```
+
+### friend
+```c++
+```
+
+# Dateiverarbeitung
+
+### ofstream
+
+Dateiöffnungsmodi:
+- ```ios::app```: fügt alle Ausgabedaten immer am Ende der Datei an
+- ```ios::ate```: öffnet eine Datei zur Ein- oder Ausgabe und bewegt die anfängliche Schreibposition ans Ende der Datei (normalerweise ist diese am Dateianfang). Daten können überall in der Datei geschrieben werden
+- ```ios::in```: öffnet eine Datei zur Eingabe
+- ```ios::out```: Öffnet eine Datei zur Ausgabe
+- ```ios::trunc```: verwirft den vorhandenen Inhalt der Datei (auch das Standardverhalten von ```ios::out```)
+- ```ios::binary```: öffnet eine Datei für binäre Ein-oder Ausgabe, d.h. es findet keine Umwandlung von Zeilenendenkennungen statt
+
+Datei erstellen und schreiben
+```c++
+#include <iostream>
+#include <fstream>
+using namespace std;
+
+int main()
+{
+    ofstream myFile("datei.txt", ios::out); // Erzeuge eine Datei "datei.txt"
+    myFile << "Hello World"; // Schreibe "Hello World" in die Datei
+    myFile.close(); // Datei schließen
+}
+```
+
+Variablen in Datei schreiben
+```c++
+#include <iostream>
+#include <string>
+#include <fstream>
+using namespace std;
+
+int main()
+{
+    ofstream myFile("players.txt", ios::out);
+    
+    int playerId;
+    string name;
+    double money;
+
+    cout << "Bitte Spieler-ID, Name und Geld eingeben\n";
+    cout << "Drücke STRG+Z um zu beenden.\n"
+    while(cin >> playerId >> name >> money)
+    {
+        myFile << playerId << ' ' << name << ' ' << money << endl;
+    }
+}
+```
+
+### ifstream
+
+Datei öffnen
+```c++
+ifstream inFile("datei.txt");
+
+if(!inFile.is_open())
+{
+    throw invalid_argument("Datei konnte nicht geöffnet werden.");
+}
+```
+
+Datei Zeile für Zeile lesen
+```c++
+string line;
+
+while(getline(inFile, line))
+{
+    // Zeile verarbeiten...
+}
+```
+
+Etwas innerhalb einer Zeile lesen
+```c++
+string line;
+
+while(getline(inFile, line))
+{
+    istringstream iss(line);
+
+    while(getline(iss, '\t'))
+    {
+        // Inhalt innerhalb der Zeile verarbeiten...
+    }
+}
+```
