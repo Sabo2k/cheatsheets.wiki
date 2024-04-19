@@ -206,3 +206,265 @@ cout << *zeiger << endl;
 
 cout << a << endl; // Ausgabe: 42
 ```
+
+# Wichtigste Stringfunktionen
+
+### assign
+- weist dem String einen anderen String zu
+
+```c++
+string str1 = "Hamster";
+
+string str2;
+str2.assign(str1);
+
+string str3("Hamster"); // weitere Möglichkeit zur Zuweisung von Strings
+```
+
+### at
+```c++
+string str = "Hallo";
+
+cout << str.at(3); // Ausgabe: l
+```
+
+### length und size
+- gibt die Länge des Strings als Anzahl der zeichen zurück
+
+```c++
+string str = "1234";
+cout << str.length(); // Ausgabe: 4
+cout << str.size();   // Ausgabe: 4
+```
+
+### substr
+- Holt einen bestimmten String aus einem anderen String
+- Parameter 1: Startposition
+- Parameter 2: Länge d. gewünschten Teilstrings
+
+```c++
+string str;
+
+str = "012345WICHTIG";
+
+cout << str.substr(6, 7); // Ausgabe: WICHTIG
+```
+
+### swap
+- Vertauscht den Inhalt von zwei Strings
+```c++
+sring str1 = "Apfel";
+string str2 = "Birne";
+
+str1.swap(str2);
+
+cout << str1 << endl; // Ausgabe: Birne
+cout << str2 << endl; // Ausgabe: Apfel
+```
+
+### find
+- sucht einen String in einem anderen String 
+- gibt Anfangsposition im String zurück 
+```c++
+string str = "1234HALLO";
+cout << str.find("HALLO") << endl; // Ausgabe: 5
+```
+
+### rfind
+```c++
+string str = "012345HALLO012345";
+cout << str.rfind("012345", 5); // Ausgabe: 11
+```
+
+### find_first_of
+```c++
+string str = "aeiou xyz lmnop";
+
+cout << str.find_first_of("pl") << endl;    // Ausgabe: 10
+cout << str.find_first_of("lmnop") << endl; // Ausgabe: 3 
+```
+
+### find_last_of
+- sucht nach Position d. letzten Auftritts eines Zeichens aus dem Argumentstring und gibt dessen Position zurück
+
+```c++
+string str = "aeiou xyz lmnop";
+cout << str.find_last_of("pl") << endl; // Ausgabe: 10
+```
+
+### count
+- Zählt die Anzahl an Vorkommnisse eines best. Zeichens in einem String
+
+```c++
+string str = "Hallooo";
+
+int count = str.count(str.begin(), str.end(), 'o'); // 3
+```
+
+### compare
+- gibt 0 zurück, falls Strings identisch sind
+- gibt positive Zahl zurück, falls String lexikalisch größer als Argument ist
+- gibt negative Zahl zurück, falls String lexikalisch kleiner als Argument ist
+
+
+2 Versionen: 
+
+- Version mit 5 Argumenten:
+    - ersten beiden Argumente geben Startindex und Länge im akt. String an
+    - drittes Argument enthält Vergleichsstring
+    - letzten beiden Argumente geben Startindex und Länge d. Vergleichsstrings an
+- Version mit 3 Argumenten:
+    - ersten beiden Argumente geben Startindex und Länge im akt. String an
+    - drittes Argument legt Vergleichsstring fest
+    
+
+```c++
+str str1 = "Hallo";
+str str2 = "Hallo";
+
+if(str1.compare(str2) == 0)
+{
+    cout << "str1 und str2 sind gleich";
+}
+else
+{
+    cout << "str1 und str2 sind ungleich";
+}
+```
+
+### erase
+```c++
+string str = "(Hello)-World.";
+char noise = "()-.";
+
+for(int i = 0; i < strlen(noise); ++i)
+{
+    str.erase(remove(str.begin(), str.end(), noise[i]), str.end());
+}
+
+cout << str << endl; // Ausgabe: HelloWorld
+```
+
+### replace
+- ersetzt einen String oder ein Zeichen durch einen anderen String oder ein Zeichen
+```c++
+string str = "12345,43";
+replace(str.begin(), str.end(), ',', '.'); // Ersetzt alle ',' durch '.'
+```
+
+### insert
+```c++
+string str = "012345";
+str.insert(3, "HALLO");
+
+cout << str; // Ausgabe: 012HALLO345
+```
+
+### transform
+```c++
+stirng str = "Hello World";
+
+transform(str.begin(), str.end(), str.begin(), 
+[](unsigned char c)
+{
+    return toupper(c);
+});
+```
+
+### to_string
+Mit ```to_string``` können Integer zu Strings umgewandelt werden.
+```c++
+string str = to_string(42);
+```
+
+### stoi
+Mit ```stoi``` können Strings zu Integern umgewandelt werden.
+```c++
+string str = "42";
+int num = stoi(str);
+```
+
+### stod
+Mit ```stod``` können Strings zu Doubles umgewandelt werden.
+```c++
+string str = "42.05";
+double num = stod(str);
+```
+
+### resize
+- ändert die Länge des Strings
+- zweites Argument kann genutzt werden, um ein bestimmtes Zeichen bis zum Ende des Strings anzuhängen
+```c++
+string str1 = "Barbecue"; // Länge: 8
+string str2 = "Hallo";    // Länge: 5
+
+str1.resize(20, '.'); // Barbecue............
+str2.resize(15, 'o'); // Hallooooooooooo
+```
+
+# Strings konkatinieren
+
+### Konkatinierung mit + Operator
+Mit Hilfe des ```+``` Operators können Strings miteinander kombiniert werden. 
+```c++
+string str1 = "Hello";
+string str2 = "World";
+
+string str3 = str1 + " " + str2;
+```
+
+### Konkatinierung mit append
+```c++
+string str1 = "Hello";
+string str2 = "World";
+
+str1.append(" ");
+str1.append(str2);
+
+cout << str1 << endl; // Ausgabe: Hello World
+```
+
+# Stringstreams
+
+### Integer in String umwandeln
+```c++
+#include <iostream>
+#include <sstream>
+#include <string>
+using namespace std;
+
+int main()
+{
+    int num = 23;
+
+    stringstream s;
+
+    s << num;
+    string str_num;
+    s >> str_num;
+
+    cout << num << endl;     // Ausgabe: 23
+    cout << str_num << endl; // Ausgabe: 23
+}
+```
+
+### String in Integer umwandeln
+```c++
+#include <iostream>
+#include <sstream>
+#include <string>
+using namespace std;
+
+int main()
+{
+    string str_num = "23";
+
+    stringstream s; 
+    s << str_num;
+
+    int num;
+    s >> num;
+
+    cout << num; // Ausgabe: 23
+}
+```
