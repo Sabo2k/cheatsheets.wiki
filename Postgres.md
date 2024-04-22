@@ -1,3 +1,5 @@
+# SQL (Standard Query Language) Cheat Sheet
+
 ## Inhaltsverzeichnis
 1. [Datentypen](#datentypen)
 2. [CREATE](#create)
@@ -17,7 +19,7 @@
 16. [Geschachtelte Query](#geschachtelte-query)
 17. [Fortgeschrittene Beispiele](#fortgeschrittene-beispiele)
 
-## Datentypen
+# Datentypen
 
 | Datentyp               | Größe    | Beschreibung                                                  | Intervall                                                |
 |------------------------|----------|---------------------------------------------------------------|----------------------------------------------------------|
@@ -36,7 +38,7 @@
 | DATE                   | 4 bytes  | für Datum-, Zeit- und kombinierte Datum-Zeit-Angaben geeignet | 4713 BC bis 5874897 AD                                   |
 | BLOB                   | variabel | für sehr große binäre Dateien geeignet                        | unendlich                                                |
 
-## CREATE
+# CREATE
 Erzeugt eine Tabelle
 ```sql
 CREATE TABLE mitarbeiter
@@ -49,7 +51,7 @@ CREATE TABLE mitarbeiter
 );
 ```
 
-## INSERT 
+# INSERT 
 Fügt einer Tabelle Zeilen hinzu
 ```sql
 INSERT INTO mitarbeiter VALUES 
@@ -57,7 +59,7 @@ INSERT INTO mitarbeiter VALUES
     (2, 'Isaac', 'Kleiner', '1950-05-14', 250.0);
 ```
 
-## DROP TABLE 
+# DROP TABLE 
 Tabelle wird gelöscht. Wenn die Zeilen entfernt werden sollen, ohne die Tabelle zu löschen, sollte ```DELETE``` oder ```TRUNCATE``` verwendet werden. 
 
 ```sql
@@ -82,7 +84,7 @@ Gesamte Tabelle, sowie FK-Constraints der referenzierenden Tabelle(n) werden gel
 DROP TABLE mitarbeiter CASCADE;
 ```
 
-## ALTER TABLE
+# ALTER TABLE
 
 ### Neues Attribut hinzufügen
 ```sql
@@ -99,7 +101,7 @@ ALTER TABLE mitarbeiter DROP anzahl_kinder;
 ALTER TABLE mitarbeiter ADD bonus DECIMAL DEFAULT 0.00;
 ```
 
-## CONSTRAINTS
+# CONSTRAINTS
 
 Statische Integritätsbedingungen auf Tabellen (bzgl. Attributen):
 
@@ -138,7 +140,7 @@ ALTER TABLE buch
     DROP CONSTRAINT c_checkJahr;
 ```
 
-## TRUNCATE
+# TRUNCATE
 
 - Löscht alle Zeilen, jedoch nicht die Tabelle selbst
 - Berücksichtigt keine ```ON DELETE```-Trigger, kann also nicht für Tabellen angewandt werden , die von anderen Tabellen referenziert werden
@@ -147,7 +149,7 @@ ALTER TABLE buch
 TRUNCATE TABLE buch;
 ```
 
-## SELECT
+# SELECT
 - Suchen von Informationen aus Tabellen
 - Ergebnis ist wieder eine Tabelle (**Relation**)
 
@@ -228,11 +230,12 @@ mit Spaltenfunktion:
 
 ```sql
 /*Sortiert alle Nachnamen absteigend nach Länge*/
-SELECT nachname FROM mitarbeiter
+SELECT nachname 
+FROM mitarbeiter
 ORDER BY LENGTH(nachname) asc;
 ```
 
-## UPDATE
+# UPDATE
 ```sql
 UPDATE mitarbeiter SET gehalt = 50.00 
 WHERE nachname = 'Freeman';
@@ -243,7 +246,7 @@ UPDATE mitarbeiter SET gehalt = gehalt * 2
 WHERE vorname = 'Gordon';
 ```
 
-## DELETE
+# DELETE
 
 Einzelne Zeile löschen
 ```sql
@@ -257,7 +260,7 @@ Alle Zeilen löschen, ohne Tabelle zu löschen
 DELETE FROM mitarbeiter;
 ```
 
-## JOIN
+# JOIN
 - **(INNER) JOIN**: Returns records that have matching values in BOTH tables
 - **LEFT (OUTER) JOIN**: Returns all records from the LEFT table and the matched records from the RIGHT table
 - **RIGHT (OUTER) JOIN**: Returns all records from the RIGHT table and the matched records from the LEFT table 
@@ -375,7 +378,7 @@ WHERE popular_film.name = watchlist_film.name
 AND popular_film.id = watchlist_film.id;
 ```
 
-## Spaltenfunktionen
+# Spaltenfunktionen
 ### COUNT
 ```sql
 SELECT COUNT(*) AS anzahl_Mitarbeiter 
@@ -411,7 +414,7 @@ SELECT MAX(gehalt) AS min_gehalt
 FROM mitarbeiter;
 ```
 
-## GROUP BY
+# GROUP BY
 
 Wenn man Spaltenfunktionen (z.B. ```SUM()```) nutzt und dabei noch andere Attribute haben möchte: 
 
@@ -428,7 +431,7 @@ FROM popular_films
 GROUP BY id; 
 ```
 
-## HAVING
+# HAVING
 
 Folgendes ist wichtig für ```GROUP BY```:
 - ```WHERE``` filtert auf **Zeilenebene VOR** dem Gruppieren
@@ -467,7 +470,7 @@ EXCEPT
 SELECT * FROM watchlist
 ```
 
-## Geschachtelte Query 
+# Geschachtelte Query 
 
 ```sql
 SELECT vorname, nachname, gehalt 
