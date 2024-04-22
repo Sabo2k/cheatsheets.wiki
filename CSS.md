@@ -2,27 +2,6 @@
 
 https://jigsaw.w3.org/css-validator/#validate_by_input
 
-1. [Beispiel1](#beispiel1)
-2. [Syntax](#syntax)
-3. [Was kann CSS?](#waskanncss)
-4. [Einbindung von CSS in HTML](#einbindung)
-5. [Ausgabemedien](#ausgabemedien)
-6. [Maßeinheiten - Druckausgabe](#druckausgabe)
-7. [Absolute Maßeinheiten für Bildschirmausgabe](#absoluteeinheiten)
-8. [Relative Maßeinheiten](#relativeeinheiten)
-9. [Standardformate modifizieren](#standardformatemodifizieren)
-10. [Standardformate kontextabhängig](#standardformatekontextabhängig)
-11. [Klassenzugriff mit .<class_name>](#klassenzugriff)
-12. [Zugriff per id](#idzugriff)
-13. [Eigenschaften, die keine Attribute von HTML-Blöcken sind](#eigenschaften)
-14. [Weitere Selektoren](#selektoren)
-15. [Mehrfachdefiniton von Formaten](#mehrfachdefinitionformate)
-16. [Farben](#farben)
-17. [Hintergrundgrafik](#hintergrundgrafik)
-18. [float, clear, overflow](#layoutattribute)
-19. [Flexbox](#flexbox)
-
-
 ## **Beispiel**
 ```css
 /* example.css */
