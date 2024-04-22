@@ -1,6 +1,4 @@
-# SQL (Standard Query Language) Cheat Sheet
-
-## Inhaltsverzeichnis
+# Inhaltsverzeichnis
 1. [Datentypen](#datentypen)
 2. [CREATE](#create)
 3. [INSERT](#insert)
