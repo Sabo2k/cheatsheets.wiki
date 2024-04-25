@@ -96,6 +96,12 @@ You can also show the change history for a specific file or directory including 
 $ git log -p [Datei oder Verzeichnis]
 ```
 
+To make the output more readable, include the flags ```--graph```, ```--oneline``` and ```--decorate```.
+You can then see a more consise overview and how different branches connect together. 
+```console
+$ git log --graph ---oneline --decorate
+```
+
 # Working with branches
 
 ### git branch
@@ -166,10 +172,26 @@ commits all staged files to versioned history
 $ git commit -m "Commit-Message""
 ```
 
-To commit all your tracked files to the versioned history, use the options ```-am```:
+To include the ```git add``` commit, use the options ```-am```:
 
 ```console
 $ git commit -am "Commit-Message"
+```
+
+> 💡 The ```--amend``` tricks only work if you haven't pushed your commit to a remote repository
+
+If you want to change your latest commit-message, you can use the flag ```--amend```. Running this command when there are no added files lets you edit the previous commit’s message. 
+
+```console
+$ git commit --amend -m "Commit-Message"
+```
+
+If you want to update your latest commit with additional files, simply use ```git add``` and then commit with ```--amend```.   
+To keep the same commit message, include the ```--no-edit``` flag
+
+```console
+$ git add .
+$ git commit --amend --noedit
 ```
 
 ### git push
@@ -184,10 +206,44 @@ discards the changes of a file
 $ git reset [Datei oder Verzeichnis]
 ```
 
-If you want to revert everything to the last commit, use the option ```--hard```
+If you want to reset everything to the last commit, use the option ```--hard```
 
 ```console
 $ git reset --hard
+```
+
+### git revert
+
+lets you go back to a certain commit
+
+> 💡 If you pushed something to the repository and want to undo a commit, simply use this command and go back to a certain commit and work from there. 
+
+```console
+$ git revert [Commit-ID]
+```
+
+### git stash
+
+will remove your changes from your working directory and save them for later use without commiting to the repository.
+
+```console
+$ git stash save coolstuff
+```
+
+To find your saved changes, include ```list```
+```console
+$ git stash list
+stash@{0}: On master: coolstuff
+```
+
+To get the saved changes, include ```apply``` with the corresponding index
+```console
+$ git stash apply 0
+```
+
+To get the saved changes, use
+```
+$ git stash pop
 ```
 
 # Synchronize Changes
