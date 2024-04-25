@@ -241,11 +241,6 @@ To get the saved changes, include ```apply``` with the corresponding index
 $ git stash apply 0
 ```
 
-To get the saved changes, use
-```
-$ git stash pop
-```
-
 # Synchronize Changes
 
 ### git fetch
