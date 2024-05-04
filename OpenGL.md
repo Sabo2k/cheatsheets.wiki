@@ -1,5 +1,8 @@
 # Primitives
 
+### Overview
+![](https://github.com/Sabo2k/cheatsheets/blob/master/images/opengl/primitive.png)
+
 ### GL_POINTS
 ```java
 glPointSize(15.0f); // make points more visible
@@ -64,3 +67,9 @@ glEnd();
 ```java
 
 ```
+
+# Scene Graph
+
+### Example
+
+![](https://github.com/Sabo2k/cheatsheets/blob/master/images/opengl/sonnensystem.png)
