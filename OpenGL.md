@@ -14,7 +14,7 @@ glBegin(GL_POINTS);
 glEnd();
 ```
 
-![]()
+<img src="https://github.com/Sabo2k/cheatsheets/blob/master/images/opengl/gl_points.png" width="350"/>
 
 ### GL_LINES
 ```c++
@@ -29,6 +29,7 @@ glBegin(GL_LINES);
     glVertex3d(0.9, 0.0, 0.0);  // end
 glEnd();
 ```
+<img src="https://github.com/Sabo2k/cheatsheets/blob/master/images/opengl/gl_lines.png" width="350"/>
 
 ### GL_LINE_STRIP
 ```c++
@@ -44,6 +45,8 @@ glBegin (GL_LINE_STRIP);
 glEnd();
 ```
 
+<img src="https://github.com/Sabo2k/cheatsheets/blob/master/images/opengl/gl_linestrip.png" width="350"/>
+
 ### GL_LINE_LOOP
 ```c++
 glLineWidth(5.0f);
@@ -57,6 +60,7 @@ glBegin(GL_LINE_LOOP);
     glVertex3d(0.9, 0.0, 0.0);
 glEnd();
 ```
+<img src="https://github.com/Sabo2k/cheatsheets/blob/master/images/opengl/gl_lineloop.png" width="350"/>
 
 ### GL_TRIANGLES
 ```c++
@@ -71,6 +75,7 @@ glBegin(GL_TRIANGLES);
     glVertex3d(-0.2,-0.8, 0.0); // C
 glEnd();
 ```
+<img src="https://github.com/Sabo2k/cheatsheets/blob/master/images/opengl/gl_triangles.png" width="350"/>
 
 ### GL_TRIANGLE_STRIP
 ```c++
@@ -87,6 +92,8 @@ glBegin(GL_TRIANGLE_STRIP);
 glEnd();
 ```
 
+<img src="https://github.com/Sabo2k/cheatsheets/blob/master/images/opengl/gl_trianglestrip.png" width="350"/>
+
 ### GL_POLYGON
 ```c++
 glBegin(GL_POLYGON);
@@ -98,11 +105,14 @@ glBegin(GL_POLYGON);
 glEnd();
 ```
 
+<img src="https://github.com/Sabo2k/cheatsheets/blob/master/images/opengl/gl_polygon.png" width="350"/>
+
 # Advanced Renders
 
 ### Change Background Color
+The following code changes the background color to blue:
 ```c++
-glClearColor(0.0f,0.0f,0.9f,1.0f);
+glClearColor(0.0f, 0.0f, 0.9f, 1.0f);
 glClear(GL_COLOR_BUFFER_BIT);
 ```
 
