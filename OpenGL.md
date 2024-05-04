@@ -165,6 +165,9 @@ glBegin(GL_QUADS);
 glEnd();
 ```
 
+<img src="https://github.com/Sabo2k/cheatsheets/blob/master/images/opengl/flag.gif" width="350"/>
+
+
 # Scene Graph
 
 ### Example
