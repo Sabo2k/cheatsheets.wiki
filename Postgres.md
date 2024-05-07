@@ -486,7 +486,7 @@ IN
 (SELECT f_bez FROM flug WHERE s_ort = 'Luxemburg');
 ```
 
-## Fortgeschrittene Beispiele
+# Fortgeschrittene Beispiele
 
 ![](https://github.com/Sabo2k/cheatsheets/blob/master/images/postgres/beispieltabelle.png)
 
@@ -546,3 +546,20 @@ FROM abt
 INNER JOIN pers USING(anr) 
 GROUP BY aname;
 ```
+
+# Data Warehousing
+
+### Beispiel
+- Es gibt keine Dimensionshierachien
+- Dimensionen und Fakten werden zu Spalten
+- Jede Zelle des Datenwürfels wird durch genau 1 Tupel repräsentiert
+
+### Snow-Flake-Schema
+
+### Star-Schema
+Dimensionshierarchien könnte man abbilden, indem man jedes Element der Hierarchie zu einer weiteren Spalte der Tabelle macht. Damit wird die Tabelle allerdings sehr breit und es entsteht eine große Redundanz. Daher lagert man die Dimensionen (mit ihrer Hierarchie) in separate Tabellen aus.
+
+### Galaxy-Schema
+
+### Fact-Constellation
+Distributive oder algebraische Agregatfunktionen können entlang der Dimensionshierarchi vorberechnet werden. Diese Vorberechnungen beschleunigen die Aggregatberechnung während der Analysen enorm.
