@@ -554,13 +554,23 @@ GROUP BY aname;
 - Dimensionen und Fakten werden zu Spalten
 - Jede Zelle des Datenwürfels wird durch genau 1 Tupel repräsentiert
 
-### Snow-Flake-Schema
-Dimensionstabelle liegt denormalisiert vor. Dimensionshierarchien erzeugen Redundanz. Durch Normalisierung der Dimensionstabellen entsteht ein Snow-Flake-Schema. Die Faktentabellen enthalten Foreign Keys für die niedrigste Hierarchiestufe jeder Dimension. Die Dimensionstabellen haben Foreign Keys für die nächsthöhere Stufe in der Hierarchie. Die beschreibenden Attribute jeder Hierarchiestufe werden der Dimensionstabelle dieser Hierarchiestufe zugeordnet.
+![](https://github.com/Sabo2k/cheatsheets/blob/master/images/postgres/datenwuerfel.png)
 
 ### Star-Schema
 Dimensionshierarchien könnte man abbilden, indem man jedes Element der Hierarchie zu einer weiteren Spalte der Tabelle macht. Damit wird die Tabelle allerdings sehr breit und es entsteht eine große Redundanz. Daher lagert man die Dimensionen (mit ihrer Hierarchie) in separate Tabellen aus.
 
+![](https://github.com/Sabo2k/cheatsheets/blob/master/images/postgres/starschema.png)
+
 ### Galaxy-Schema
+
+![](https://github.com/Sabo2k/cheatsheets/blob/master/images/postgres/galaxyschema.png)
+
+### Snow-Flake-Schema
+Dimensionstabelle liegt denormalisiert vor. Dimensionshierarchien erzeugen Redundanz. Durch Normalisierung der Dimensionstabellen entsteht ein Snow-Flake-Schema. Die Faktentabellen enthalten Foreign Keys für die niedrigste Hierarchiestufe jeder Dimension. Die Dimensionstabellen haben Foreign Keys für die nächsthöhere Stufe in der Hierarchie. Die beschreibenden Attribute jeder Hierarchiestufe werden der Dimensionstabelle dieser Hierarchiestufe zugeordnet.
+
+![](https://github.com/Sabo2k/cheatsheets/blob/master/images/postgres/snowflakeschema.png)
 
 ### Fact-Constellation
 Distributive oder algebraische Agregatfunktionen können entlang der Dimensionshierarchi vorberechnet werden. Diese Vorberechnungen beschleunigen die Aggregatberechnung während der Analysen enorm.
+
+![](https://github.com/Sabo2k/cheatsheets/blob/master/images/postgres/anfrageoptimierung.png)
