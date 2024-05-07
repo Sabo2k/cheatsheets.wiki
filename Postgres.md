@@ -555,6 +555,7 @@ GROUP BY aname;
 - Jede Zelle des Datenwürfels wird durch genau 1 Tupel repräsentiert
 
 ### Snow-Flake-Schema
+Dimensionstabelle liegt denormalisiert vor. Dimensionshierarchien erzeugen Redundanz. Durch Normalisierung der Dimensionstabellen entsteht ein Snow-Flake-Schema. Die Faktentabellen enthalten Foreign Keys für die niedrigste Hierarchiestufe jeder Dimension. Die Dimensionstabellen haben Foreign Keys für die nächsthöhere Stufe in der Hierarchie. Die beschreibenden Attribute jeder Hierarchiestufe werden der Dimensionstabelle dieser Hierarchiestufe zugeordnet.
 
 ### Star-Schema
 Dimensionshierarchien könnte man abbilden, indem man jedes Element der Hierarchie zu einer weiteren Spalte der Tabelle macht. Damit wird die Tabelle allerdings sehr breit und es entsteht eine große Redundanz. Daher lagert man die Dimensionen (mit ihrer Hierarchie) in separate Tabellen aus.
