@@ -2,7 +2,26 @@
 
 # JUnit
 
-### Example
+### @BeforeClass
+- prepares everything for the test case
+- only called once
+
+### @AfterClass
+- deletes data created for the test
+- only called once
+
+### @Before
+- prepares everything for the test case
+- called before every test case
+
+### @After
+- deletes data of the test case 
+- called after every test case
+
+### @Test
+- contains test case 
+
+### Complete Example
 ```java
 /**
  * @name CalculatorTest
@@ -72,7 +91,7 @@ public class CalculatorTest
 
     /**
      * @name test_2
-     * @brief testet subtraction
+     * @brief tests subtraction
      */
     @Test
     public void testSubtract()
