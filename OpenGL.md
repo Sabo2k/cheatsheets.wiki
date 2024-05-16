@@ -132,36 +132,59 @@ glEnd();
 
 ### Waving Flag
 ```c++
+// get current Time since start of the system in seconds
 double time = System.nanoTime() / 1e9;
 
+// Parameters of the flag movement
 double period = 15.0;
 double amplitude = 0.03;
 double step = 0.01;
+
+// Colors of the flag
 float red = 0.0f;
 float green = 0.5f;
 float blue = 0.0f;
 
-double bottomLeft, bottomRight, topLeft, topRight;
+// Positions of the quadrilateral corners
+double bottomLeft;
+double bottomRight;
+double topLeft;
+double topRight;
+
+// Clear the color buffer bit to erase all previous drawings
 glClear(GL_COLOR_BUFFER_BIT);
+
 glBegin(GL_QUADS);
-    for(double y = -0.5; y < 0.5; y += step)
+
+// Iterate over each point of the flag (x and y coordinates)
+for(double y = -0.5; y < 0.5; y += step)
+{
+    for(double x = -0.5; x < 0.5; x += step)
     {
-        for(double x = -0.5; x < 0.5; x += step)
-        {
-            bottomLeft = Math.sin((time * 10 + x * y * period)) * amplitude;
-            bottomRight = Math.sin((time * 10 + (x + step)* y * period)) * amplitude;
-            topRight = Math.sin((time * 10 + (x + step) * (y + step) * period)) * amplitude;
-            topLeft = Math.sin((time * 10 + x * (y + step) * period)) * amplitude;
-            glColor3d(red + bottomLeft, green + bottomLeft, blue + bottomLeft);
-            glVertex2d(x + bottomLeft, y + bottomLeft);
-            glColor3d(red + bottomRight, green + bottomRight, blue + bottomRight);
-            glVertex2d(x + step + bottomRight, y + bottomRight);
-            glColor3d(red + topRight, green + topRight, blue + topRight);
-            glVertex2d(x + step + topRight, y + step + topRight);
-            glColor3d(red + topLeft, green + topLeft, blue + topLeft);
-            glVertex2d(x + topLeft, y + step + topLeft);
-        }
+        // Calculate the positions of the quadrilateral corners based on the current time and position
+        bottomLeft = Math.sin((time * 10 + x * y * period)) * amplitude;
+        bottomRight = Math.sin((time * 10 + (x + step)* y * period)) * amplitude;
+        topRight = Math.sin((time * 10 + (x + step) * (y + step) * period)) * amplitude;
+        topLeft = Math.sin((time * 10 + x * (y + step) * period)) * amplitude;
+
+        // Set color and movement for lower left corner
+        glColor3d(red + bottomLeft, green + bottomLeft, blue + bottomLeft);
+        glVertex2d(x + bottomLeft, y + bottomLeft);
+
+        // Set color for lower right corner
+        glColor3d(red + bottomRight, green + bottomRight, blue + bottomRight);
+        glVertex2d(x + step + bottomRight, y + bottomRight);
+
+        // Set color and movement for upper right corner
+        glColor3d(red + topRight, green + topRight, blue + topRight);
+        glVertex2d(x + step + topRight, y + step + topRight);
+        
+        // Set color and movement for upper left corner
+        glColor3d(red + topLeft, green + topLeft, blue + topLeft);
+        glVertex2d(x + topLeft, y + step + topLeft);
     }
+}
+
 glEnd();
 ```
 
