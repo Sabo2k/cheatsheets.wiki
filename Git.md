@@ -241,6 +241,16 @@ To get the saved changes, include ```apply``` with the corresponding index
 $ git stash apply 0
 ```
 
+To delete the last made stash, add ```drop```
+```console
+$ git stash drop
+```
+
+To delete a specific stash, type
+```console 
+$ git stash drop stash@{n}  
+```
+
 # Synchronize Changes
 
 ### git fetch
