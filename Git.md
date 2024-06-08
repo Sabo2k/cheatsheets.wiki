@@ -146,6 +146,12 @@ In the following example, we merge ```branch_a``` into ```branch_b```:
 $ git checkout branch_b
 $ git merge branch_a
 ```
+
+If you get a conflict and want to get everything back to how it was, run:
+```console
+git merge --abort
+```
+
 ### git tag
 tags the current commit
 ```console
