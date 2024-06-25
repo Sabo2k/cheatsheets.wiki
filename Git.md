@@ -259,9 +259,53 @@ $ git stash drop stash@{n}
 
 # Edit Commit Message, which was pushed
 
-Start a git rebase in interactive mode for the last n commits
+Start a git rebase in interactive mode for the last n commits. 
 ```
 git rebase -i HEAD~n
+```
+
+It will then show you a file, which you can edit that looks something like this: 
+```
+pick f7f3f6d updated REAME
+pick 310154e updated README
+pick a5f4a0d added file.txt
+
+# Rebase 710f0f8..a5f4a0d onto 710f0f8
+#
+# Commands:
+# p, pick <commit> = use commit
+# r, reword <commit> = use commit, but edit the commit message
+# e, edit <commit> = use commit, but stop for amending
+# s, squash <commit> = use commit, but meld into previous commit
+# f, fixup <commit> = like "squash", but discard this commit's log message
+# x, exec <command> = run command (the rest of the line) using shell
+# b, break = stop here (continue rebase later with 'git rebase --continue')
+# d, drop <commit> = remove commit
+# l, label <label> = label current HEAD with a name
+# t, reset <label> = reset HEAD to a label
+# m, merge [-C <commit> | -c <commit>] <label> [# <oneline>]
+# .       create a merge commit using the original merge commit's
+# .       message (or the oneline, if no original merge commit was
+# .       specified). Use -c <commit> to reword the commit message.
+#
+# These lines can be re-ordered; they are executed from top to bottom.
+#
+# If you remove a line here THAT COMMIT WILL BE LOST.
+#
+# However, if you remove everything, the rebase will be aborted.
+#
+# Note that empty commits are commented out
+```
+
+Replace the ``pick``` command for the commit you want to edit with ```reword```:
+```
+reword f7f3f6d updated REAME
+```
+You will then be prompted to edit your commit. Save the file and continue with the rebase. 
+
+To push your changes, run:
+```
+git push --force-with-lease origin main
 ```
 
 To finish your changes, run
@@ -275,8 +319,59 @@ git rebase --abort
 ```
 
 # Delete Commit, which has been pushed
+Start a git rebase in interactive mode for the last n commits. 
+Start a git rebase in interactive mode for the last n commits. 
 ```
-git rebase -i
+git rebase -i HEAD~n
+```
+
+It will then show you a file, which you can edit that looks something like this: 
+```
+pick f7f3f6d updated REAME
+pick 310154e updated README
+pick a5f4a0d added file.txt
+
+# Rebase 710f0f8..a5f4a0d onto 710f0f8
+#
+# Commands:
+# p, pick <commit> = use commit
+# r, reword <commit> = use commit, but edit the commit message
+# e, edit <commit> = use commit, but stop for amending
+# s, squash <commit> = use commit, but meld into previous commit
+# f, fixup <commit> = like "squash", but discard this commit's log message
+# x, exec <command> = run command (the rest of the line) using shell
+# b, break = stop here (continue rebase later with 'git rebase --continue')
+# d, drop <commit> = remove commit
+# l, label <label> = label current HEAD with a name
+# t, reset <label> = reset HEAD to a label
+# m, merge [-C <commit> | -c <commit>] <label> [# <oneline>]
+# .       create a merge commit using the original merge commit's
+# .       message (or the oneline, if no original merge commit was
+# .       specified). Use -c <commit> to reword the commit message.
+#
+# These lines can be re-ordered; they are executed from top to bottom.
+#
+# If you remove a line here THAT COMMIT WILL BE LOST.
+#
+# However, if you remove everything, the rebase will be aborted.
+#
+# Note that empty commits are commented out
+```
+
+To delete a commit, comment it out:
+```
+# pick f7f3f6d updated REAME
+```
+
+Save the file and continue with the rebase.
+
+To push your changes, run:
+```
+git push --force-with-lease origin main
+```
+
+```
+git rebase --abort
 ```
 
 # Synchronize Changes
