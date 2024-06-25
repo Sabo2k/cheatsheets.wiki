@@ -257,6 +257,28 @@ To delete a specific stash, type
 $ git stash drop stash@{n}  
 ```
 
+# Edit Commit Message, which was pushed
+
+Start a git rebase in interactive mode for the last n commits
+```
+git rebase -i HEAD~n
+```
+
+To finish your changes, run
+```
+git rebase --continue
+```
+
+If you want to abort, run
+```
+git rebase --abort
+```
+
+# Delete Commit, which has been pushed
+```
+git rebase -i
+```
+
 # Synchronize Changes
 
 ### git fetch
