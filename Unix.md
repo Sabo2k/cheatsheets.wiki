@@ -224,6 +224,20 @@ dir2: directory
 
 ## grep
 
+## split
+splits a file into multiple files
+
+into files of size 500 MB each: 
+```
+split myLargeFile.txt -b 500m
+```
+into files with 10000 lines each: 
+```
+split myLargeFile.txt -l 10000
+```
+
+![](https://i.sstatic.net/1egGz.png)
+
 ## Ausgabe umlenken
 
 ## Prozesse
@@ -231,7 +245,7 @@ dir2: directory
 ### jobs
 
 ```console
-user@laptop$ jobs
+jobs
 ```
 
 ### cron
