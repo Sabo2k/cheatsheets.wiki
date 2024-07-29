@@ -1,35 +1,40 @@
 # Uniplexed Information and Computing System (UNIX)
 
-## Einloggen
-- Unix: Multiuser- und Multitasking-System
-    - mehrere User können auf einer Unix-Maschine gleichzeitig arbeiten
-    - jeder User kann mehrere Programme aufrufen, die alle zur gleichen Zeit ausgeführt werden
-- Anmeldung: Daten vor dem Zugriff der anderen User schützen
+### About
+- Multiuser and Multitasking-System
+- multiple users can work on one machine at the same time
+- every user can call multiple programs, which all can be executed at the same time
+  
+### Login
+allows user to protect access to files from other users
 
 ```
-login: benutzername
-password: passwort
+login: username
+password: password
 ```
 
-Erfolgreiche Anmeldung: Eingabeaufforderung des Systems (**Prompt**) erscheint und man sich automatisch im eigenen ```HOME```-Verzeichnis. 
+Successful Login: Input Request of the system (**Prompt**) shows up and the user is automatically located within the ```HOME```-directory. 
 
 ```console
 user@laptop$
 ```
 
-## Unix-Dateikonzept
-- **Datei:** Bereich auf einem Datenträger, der logisch zusammenhängende Daten enthält und mit einem Namen versehen ist
-- **Verzeichnis:** Ordner, der Dateien enthält, kann ineinander verschachtelt sein
-- **Besitzer:** Jede Datei hat einen Besitzer (owner), kann festlegen, welcher der anderen Benutzer auf welche Weise auf seine Dateien zugreifen darf
-- **HOME-Verzeichnis:** Verzeichnis, das mit dem einzelnen Benutzer gehört, welches er beliebieg beschreiben und verändern kann
+### File Concept
+- **File:** Area containing logically related data and is given a name
+- **Directory:** Folder containing files that can be nested within each other
+- **Owner:** determines which of the other users can access files and directories and how; Each file has an owner
+- **HOME-Directory:** Folder belonging to the individual user, which can described and changed as wanted
+
+# Commands
 
 ## whoami
-zeigt Benutzernamen an
+displays username
+
 ### Syntax
 ```console
-$ whoami
+whoami
 ```
-### Beispiel
+### Example
 
 ```console
 user@laptop$ whoami
@@ -37,13 +42,14 @@ user
 ```
 
 ## passwd
-ändert aktuelles Passwort
+changes current password
+
 ### Syntax
 ```console
-$ passwd
+passwd
 ```
 
-### Beispiel
+### Example
 ```console
 user@laptop$ passwd
 Old password:
@@ -54,27 +60,25 @@ user@laptop$
 ```
 
 ## ls
-listet Inhalt des aktuellen Verzeichnis auf
+lists the contents of the current directory
 
-- jeder Eintrag ist ein Datei- oder Verzeichnisname
-- Dateien, die mit einem ```.``` beginnen, nennt man **versteckte Dateien**
-- Ein ```.``` als erstes Zeichen eines Dateinamens entspricht dem ```hidden```-Attribut in DOS
-- ```ls``` entspricht ```DIR /w``` in DOS
+- every entry is a file or directory name
+- files beginning with a ```.``` are called **hidden files**
 
 ### Syntax
 ```console
-$ ls [Option] [Datei oder Verzeichnis]
+ls [option] [filename or directoryname]
 ```
 
-### Beispiel
+### Example
 ```console
 user@laptop$ ls
 dir1 dir2 dir3
 ```
 
-### Optionen
+### Options
 
-| Option | Beschreibung                                                                                                               |
+| Option | Description                                                                                                                |
 |--------|----------------------------------------------------------------------------------------------------------------------------|
 | -l     | gibt Liste mit Berechtigungen der Dateien, Verzeichnissen, Datei- und Verzeichnisgrößen sowie Änderungsdatum und -zeit aus |
 | -a     | gibt versteckte Dateien und Verzeichnisse aus                                                                              |
@@ -82,13 +86,16 @@ dir1 dir2 dir3
 | -r     | sortiert Ausgabe rückwärts                                                                                                 |
 
 ## cd
-wechselt das aktuelle Verzeichnis. Das aktuelle Verzeichnis lässt sich jederzeit wechseln, wobei nur ein Verzeichnis zu einem bestimmten Zeitpunkt das aktuelle Verzeichnis ist. 
+- changes current directory. 
+- current directory can be changed at any time 
+- only one directory can be current directory at a certain point in time  
 
 ### Syntax
 ```console
-$ cd [Pfad]
+cd [path]
 ```
-### Beispiel
+
+### Example
 ```console
 user@laptop$ ls
 dir1 dir2 dir3
@@ -225,28 +232,36 @@ dir2: directory
 ## grep
 
 ## split
+
+### Syntax
 splits a file into multiple files
 
-into files of size 500 MB each: 
+### Example
+
+split into files of size 500 MB each: 
+```console
+user@laptop$ split myLargeFile.txt -b 500m
 ```
-split myLargeFile.txt -b 500m
-```
-into files with 10000 lines each: 
-```
-split myLargeFile.txt -l 10000
+
+split into files with 10000 lines each: 
+```console
+user@laptop$ split myLargeFile.txt -l 10000
 ```
 
 ![](https://i.sstatic.net/1egGz.png)
 
 ## Ausgabe umlenken
 
-## Prozesse
+## Processes
 
 ### jobs
 
+### Syntax
 ```console
 jobs
 ```
+
+### Example
 
 ### cron
 
