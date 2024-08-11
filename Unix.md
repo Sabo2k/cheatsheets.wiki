@@ -113,12 +113,22 @@ user@laptop$ cd ~
 ```
 
 ## mkdir
-erzeugt ein neues Verzeichnis
+creates a new directory
 
 ```console
-user@laptop$ mkdir neuerOrdner
+user@laptop$ mkdir newDirectory
 user@laptop$ ls
-dir1 dir2 dir3 neuerOrdner
+newDirectory
+```
+
+You can create nested directories by adding the option ```-p```
+
+```
+user@laptop$ mkdir dir1/dir2/dir3
+user@laptop$ ls
+dir1
+user@laptop$ ls dir1
+dir2
 ```
 
 ## rmdir
