@@ -1,4 +1,4 @@
-# Create a Repository
+# ✨ Create a Repository
 
 ### From Scratch 
 ```console
@@ -10,7 +10,7 @@ $ git init [Projektname]
 $ git clone [Projekt-URL]
 ```
 
-# Observe your Repository
+# 🔎 Observe your Repository
 
 ### git status
 lists new changes to files not yet committed
@@ -60,7 +60,7 @@ shows the file changes for a commit-ID or file
 $ git show [commit-ID oder Datei]
 ```
 
-### git log
+### 📄 git log
 shows the full change history
 
 ```console
@@ -102,7 +102,7 @@ You can then see a more consise overview and how different branches connect toge
 $ git log --graph ---oneline --decorate
 ```
 
-# Working with branches
+# 🌿 Working with branches
 
 ### git branch
 lists all local branches
@@ -134,7 +134,7 @@ switches to a branch and updates the working directory
 $ git checkout my_branch
 ```
 
-### git merge
+### 🔀 git merge
 merges one branch into another branch
 
 ```
@@ -152,7 +152,7 @@ If you get a conflict and want to get everything back to how it was, run:
 git merge --abort
 ```
 
-### git tag
+### 🏷️ git tag
 tags the current commit
 ```console
 $ git tag [Tag-Name]
@@ -200,13 +200,13 @@ $ git add .
 $ git commit --amend --noedit
 ```
 
-### git push
+### ➡️ git push
 pushes local changes to the origin
 ```console
 $ git push
 ```
 
-### git reset
+### 🔄 git reset
 discards the changes of a file
 ```console
 $ git reset [Datei oder Verzeichnis]
@@ -218,7 +218,7 @@ If you want to reset everything to the last commit, use the option ```--hard```
 $ git reset --hard
 ```
 
-### git revert
+### ↩️ git revert
 
 lets you go back to a certain commit
 
@@ -228,7 +228,7 @@ lets you go back to a certain commit
 $ git revert [Commit-ID]
 ```
 
-### git stash
+### 💾 git stash
 
 will remove your changes from your working directory and save them for later use without commiting to the repository.
 
@@ -257,7 +257,7 @@ To delete a specific stash, type
 $ git stash drop stash@{n}  
 ```
 
-# Edit Commit Message, which was pushed
+# 📝 Edit Commit Message, which was pushed
 
 Start a git rebase in interactive mode for the last n commits. 
 ```
@@ -318,7 +318,7 @@ If you want to abort, run
 git rebase --abort
 ```
 
-# Delete Commit, which has been pushed
+# 🗑️ Delete Commit, which has been pushed
 Start a git rebase in interactive mode for the last n commits. 
 Start a git rebase in interactive mode for the last n commits. 
 ```
@@ -376,13 +376,13 @@ git rebase --abort
 
 # Synchronize Changes
 
-### git fetch
+### ⤵️ git fetch
 gets the latest changes from origin (no merge)
 ```console
 $ git fetch
 ```
 
-### git pull
+### ⤵️ git pull
 gets the latest changes from origin and merges
 ```console
 $ git pull
