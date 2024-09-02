@@ -1,68 +1,31 @@
-# CSS
+# Useful Links
+- [CSS-Validator](https://jigsaw.w3.org/css-validator/#validate_by_input)
 
-https://jigsaw.w3.org/css-validator/#validate_by_input
-
-## **Beispiel**
-```css
-/* example.css */
-* {
-    margin: 0.2em;
-    padding: 0.2em;
-    color: blue;
-    background-color: lightgrey
-}
-
-body {
-    font: 1em Calibri;
-    width: 50%
-}
-
-h1 {
-    font-size: 1.5em;
-}
-
-.myclass {
-    text-align: center;
-}
-
-#inhalt_ID {
-    border: 0.1em solid white;
-}
-```
-
-## **Syntax**
- 
-<img src="anatomie.png" alt="basics" width="550"/>
-
-## **Was kann CSS? <a name="waskanncss"></a>**
+# Was kann CSS?
 
 - Definition physischer Attributsätze für
-  - vordefinierte logische Formate (Überschrift 2, Aufzählung, ...)
+  - vordefinierte logische Formate (Überschrift, Aufzählung, ...)
   - selbstdefinierte Format-Klassen
   - einzelne (Text-)Blöcke
-
 - vielfältige physische Attribute
   - Schriftart, -größe, -stil, Zeichen- und Zeilenabstand, Einrückung
   - Text- und Hintergrundfarbe, Rahmen
-
 - freie Platzierung und Überlappung von Objekten
   - Animation von Objekten / Ein- und Auszoomen
-
 - Erkennung und Anpassung an vielfältige Ausgabemedien
   - (z.B. Druck, Handy oder Screenreader)
 
-## **Einbindung von CSS in HTML <a name="einbindung"></a>** 
+# Einbindung von CSS in HTML
 
-#### "extern" in eigener CSS-Datei
 ```html
 <link 
     rel="stylesheet" 
     type="text/css"
-    href="datei.css"
+    href="file.css"
 />
 ```
 
-## **Ausgabemedien <a name="ausgabemedien"></a>**
+# Ausgabemedien
 
 ```css
 @media screen {
@@ -73,7 +36,7 @@ h1 {
 }
 ```
 
-## **Maßeinheiten - Druckausgabe <a name="druckausgabe"></a>** ( NUR DRUCKAUSGABE!!!!!! )
+# Maßeinheiten - Druckausgabe
 
 - **pt (point):** pt traditionell üblich für Schriften
 - **cm, mm, in (inch):** cm, mm, in (für Positionen und Abstände)
@@ -82,32 +45,37 @@ h1 {
    - 1 inch = 1 Zoll = 2.54 cm
    - 1 pt = 1/72 inch = 0.0352778 cm; 
 
-## **Absolute Maßeinheiten für Bildschirmausgabe <a name="absoluteeinheiten"></a>**
+### Absolute Maßeinheiten für Bildschirmausgabe
 
 1. px (Pixel) werden traditionell 1:1 dargestellt
 2. Maßeinheiten (pt, cm etc.) werden umgerechnet
 3. px wurde umdefiniert:  die Einheit ist jetzt "relativ" (zum Display)!
 
-## **Relative Maßeinheiten <a name="relativeeinheiten"></a>**
+### Relative Maßeinheiten
 
-#### % prozentualer Anteil bezogen auf 
+prozentualer Anteil bezogen auf 
 - **font-size:** die font-size des umschließenden Blocks
 - **width und height:** die Breite bzw. Höhe des umschließenden Blocks
 - **margin und padding:** die Breite bzw. Höhe des eigenen Blocks
 
-### em, ex Höhe des Buchstaben M bzw. x der elementeigenen Schrifthöhe (näher am User 😊)
+em, ex Höhe des Buchstaben M bzw. x der elementeigenen Schrifthöhe (näher am User)
 - font-size: die font-size des umschließenden Blocks
 - andere Attribute: Wert von font-size des selben Elements
 - ermöglicht z.B. Abstände (padding / margin) abhängig von der Schriftgröße
 
-### rem Höhe von M im root-Element
+rem Höhe von M im root-Element
 - idR. das body-Tag mit Schriftgröße 16pt
 - ermöglicht relative Größenfestlegung unabh. von Verschachtelungstiefe
 
 
-## **Standart-Formate modifizieren <a name="standardformatemodifizieren"></a>**
+# Standart-Formate modifizieren
 
 ```css
+/* Wildcard gilt für alle Tags */
+* {
+     color: green;
+}
+
 p {
      border: 0.1em solid black;
      font-family: Calibri, Helvetica;
@@ -118,19 +86,13 @@ h3 {
      color: #AABBCC;
 }
 
-/* Wildcard gilt für alle Tags */
-* {
-     color: green;
-}
-
 /* verbirgt die Aufzählungspunkte */
 ul {
      list-style: none;
 }
 ```
 
-## **Standart-Formate kontextabhängig <a name="standardformatekontextabhängig"></a>**
-
+# Standart-Formate kontextabhängig
 ```css
 h1 {
      color: red;
@@ -168,7 +130,7 @@ h1 em {
    des Pudels Kern
 </blockquote>
 ````
-## **Zugriff per id mit ```#``` <a name="idzugriff"></a>**
+# Zugriff per id
 
 ### Definition in CSS:
 ```css
@@ -188,7 +150,7 @@ h1 em {
 <p>Einfacher Text mit <em id="Hotw3">Hotword</em></p>
 ```
 
-## **Eigenschaften, die keine Attribute von HTML-Blöcken sind <a name="eigenschaften"></a>**
+# Eigenschaften, die keine Attribute von HTML-Blöcken sind
 
 Beispie: Ein Link hat üblicherweise versch. Farben (blau, dann nach draufklicken dann lila). 
 
@@ -233,7 +195,7 @@ p:first-letter {
 /*macht 1. Buchstaben riesig*/
 ```
 
-## **Weitere Selektoren <a name="selektoren"></a>**
+# Weitere Selektoren
 
 In den eckigen Klammern ist irgendein HTML-Attribut. Wir können es z.B. spezifizieren, wenn 
 wir alle Bilder suchen, die ein src-Attribut mit nem best. Bild haben. 
@@ -242,13 +204,11 @@ wir alle Bilder suchen, die ein src-Attribut mit nem best. Bild haben.
 - ```[target=xyz]``` - Wählt alle Tags mit einem Attribut target, das den Wert xyz hat
 - ```p:nth-child(2)``` - Wählt alle p-Tags, die das 2-te Kind von irgendeinem Tag sind
 
-## **Mehrfachdefiniton von Formaten <a name="mehrfachdefinitionformate"></a>**
-
+# Mehrfachdefiniton von Formaten 
 - Wenn Browser ein HTML-Element anzeigen soll, muss er die zugehörigen Style-Definitionen umsetzen
-   - aber es gibt oft **mehrere** zutreffende Definitionen für ein CSS-Attribut eines best. HTML-Elements
+- aber es gibt oft **mehrere** zutreffende Definitionen für ein CSS-Attribut eines best. HTML-Elements
 
-
-#### z.B. CSS-Attribut ```color```:
+z.B. CSS-Attribut ```color```:
 
 - Browser-Default definiert schwarz
 - Wir können viele Definitionen für die Formatierung machen: 
@@ -268,9 +228,9 @@ wir alle Bilder suchen, die ein src-Attribut mit nem best. Bild haben.
 5. Tag - Name
 
 
-## **Farben <a name="farben"></a>**
+# Farben 
 
-#### Farbattribute
+### Farbattribute
 ```css
 background-color /*Hintergrundfarbe*/
 color            /*Textfarbe*/
@@ -278,7 +238,7 @@ border-color     /*Rahmenfarbe*/
 text-shadow      /*schattierterText*/
 ```
 
-#### Notationen für Farbwerte
+### Notationen für Farbwerte
 ```css
 rgb(255,140,0)      /*Farbanteile für rot, grün, blau im Bereich 0..255*/
 rgb(100%,55%,0%)    /*Farbanteile im Bereich 0%..100%*/
@@ -286,14 +246,14 @@ rgb(100%,55%,0%)    /*Farbanteile im Bereich 0%..100%*/
 Darkorange          /*diverse Farben mit Namen*/
 ```
 
-## **Hintergrundgrafik <a name="hintergrundgrafik"></a>**
+# Hintergrundbild
 
-#### Auswahl des Bildes durch
+### Auswahl des Bildes
 ```css
 background-image:url(mein_bild.jpg)
 ```
 
-#### Wiederholung (Kacheln eines Bildes)
+### Wiederholung (Kacheln eines Bildes)
 ```css
 /*background-repeat:*/
 repeat   /*Wiederholung horizontal und vertikal)*/
@@ -302,7 +262,7 @@ repeat-y /*Wiederholung nur vertikal)*/
 no-repeat
 ````
 
-#### Position 
+### Position 
 - background-position: **x y;**
 - mit x aus **left**, **center** oder **right** und
 - mit y aus **top**, **center** oder **bottom**
@@ -316,7 +276,7 @@ Beispiel:
 }
 ```
 
-### **Platzierung und Tiefenstaffelung**
+### Platzierung und Tiefenstaffelung
 
 - **position:**
   - **static** (normaler Elementfluss; Normaleinstellung)
@@ -337,7 +297,7 @@ height:15rem;
 z-index:1 /*spezifiziert die Überlagerung: Je größer die Zahl, umso weiter vorne */
 ```
 
-## **Transparenz**
+### Transparenz
 ```css
 opacity: 0.5;
 ```
@@ -345,15 +305,13 @@ opacity: 0.5;
 - Einstellung über Zahl zw. 0 und 1 
 - macht gesamtes Element mit Rahmen, Hintergrund transparent
 
-### Transparent als "Farbe"
+### Transparenz als "Farbe"
 ```css
 background-color: transparent;
 ```
-
 - macht nur das jeweilige Element transparent
 
-## **Schrift**
-
+# Schrift
 - **font-family**:
   - Arial, Helvetica, "Times New Roman"
   - serif, sans-serif, cursive, fantasy, monospace
@@ -366,7 +324,7 @@ background-color: transparent;
 - Kombination
   - ```font: Calibri italic 3em;```
 
-## **Außen- & Innenabstand**
+### **Außen- & Innenabstand**
 ```css
 /*Außenabstand in Längenmaß:*/
 margin
@@ -382,20 +340,20 @@ padding-bottom
 padding-left
 padding-right
 
-/*Achtung: width und height meinen den Inhalt!*/
+/* Achtung: width und height meinen den Inhalt! */
 ```
 
-## **Ausrichtung**
+### Ausrichtung
 ```css
-line-height         /*Zeilenhöhe in Längenmaß*/
-text-indent         /*Texteinrückung in Längenmaß*/
-text-align: left,   /*center, right, justify*/
-vertical-align: top /*middle, bottom, text-stop, text-bottom*/
+line-height         /* Zeilenhöhe in Längenmaß */
+text-indent         /* Texteinrückung in Längenmaß */
+text-align: left,   /* center, right, justify */
+vertical-align: top /* middle, bottom, text-stop, text-bottom */
 ```
 
-## **Rand**
+### Rand
 ```css
-/*
+/**
  * statt left geht auch: top, right, bottom
  */
 border-left-width
@@ -406,7 +364,7 @@ border-left-width
 border-left-style: hidden
 ```
 
-## **Anzeigen & Verbergen**
+### Anzeigen & Verbergen
 ```css
 display: /*eines der folgenen:*/
 /*
@@ -425,7 +383,7 @@ visibility: /*visible oder hidden*/
  */
 ```
 
-## **Beispiel2**
+### Beispiel 2
 
 ```css
 * {
@@ -504,12 +462,12 @@ Output:
 }
 ```
 
-## **Media Queries <a name="mediaqueries"></a>**
+# Media Queries 
 Mit **Media Queries** können Eigenschaften d. Ausgabegeräts abgefragt werden:
 - ermöglicht spez. CSS-Einstellungen je nach Art d. Ausgabegeräts, Fenstergröße, Displaygröße, Farbtiefe, Orientierung etc.
 - Eine Website kann sich Infos abfragen und unterschiedlich reagieren
 
-#### Beispiel Smartphones:
+### Beispiel Smartphones
 
 ```html
 <!--
@@ -523,7 +481,7 @@ DANN nimm diese .css-Datei (smartphone.css)
              and (max-width : 480px)" />
 ```
 
-## **Default-Layout im Browser <a name="default-layout-browser"></a>**
+### Default-Layout im Browser 
 - Browser liest HTML-Datei ein und ordnet Elemente im Fenster an
 - Falls Layout nicht (durch CSS) verändert wird, gilt:
   - Ausgabe erfolgt in Reihenfolge in der Reihenfolge, in der die Inhalte der HTML-Datei stehen (on the fly)
@@ -532,9 +490,9 @@ DANN nimm diese .css-Datei (smartphone.css)
   - Mit CSS-Befehl: ```display: inline-block;``` bzw. ```display: block;``` kann gesteuert werden, ob ein Element als Inline-Element innerhalb eines Texts oder als Block ausgegeben wird (ideal für z.B. Smileys in Texten, siehe Whatsapp)
   - Ausgabe erfolgt überlappungsfrei
 
-## **Layout-Vorbereitung für CSS-Formatierung**
+# Layout-Vorbereitung für CSS-Formatierung
 
-#### Beispiel:
+### Beispiel
 
 ```html
 <header>
@@ -563,11 +521,11 @@ DANN nimm diese .css-Datei (smartphone.css)
 <footer>Fußzeile</footer>
 ```
 
-#### Output:
+### Output
 
 ![](lyoutoutput.png)
 
-## **Attribute für das Layout <a name="layoutattribute"></a>**
+# Attribute für das Layout
 
 Der Browser hat eine Website vor sich. Stellen wir uns nun vor, wir "knabbern" etwas an verschiedenen Stellen der Website etwas ab. Im folgenden Bild gibt es (in blau) ein float:left und ein float:right zu sehen:
 
