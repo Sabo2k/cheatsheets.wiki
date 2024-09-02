@@ -123,8 +123,8 @@ newDirectory
 
 You can create nested directories by adding the option ```-p```
 
-```
-user@laptop$ mkdir dir1/dir2/dir3
+```console
+user@laptop$ mkdir -p dir1/dir2/dir3
 user@laptop$ ls
 dir1
 user@laptop$ ls dir1
@@ -133,14 +133,38 @@ dir2
 
 ## rmdir
 
+deletes a directory
+
+### Syntax
+```console
+```
+
+### Example
+
+```console
+```
+
 ## touch
-erzeugt eine leere Datei
+creates an empty file
+
+### Syntax
+```console
+```
+
+### Example
+
 ```console
 user@laptop$ touch file.txt
 ```
 
 ## rm
-löscht eine Datei
+deletes a file
+
+### Syntax
+```console
+```
+
+### Example
 
 ```console
 user@laptop$ rm file.txt
@@ -153,11 +177,17 @@ user@laptop$ rm -rf dir3
 ```
 
 ## mv
-kann Dateien verschieben oder umbenennen. Es gibt zwei Parameter:
-- Name der zu verschiebenden (oder zu umbenennenden) Datei
-- Zielverzeichnis oder neuer Name
 
-### Verschieben
+moves files or renames them. It takes 2 parameters:
+
+- name of the file to be moved or renamed
+- target directory or new name
+
+### Syntax
+```console
+```
+
+### Example - Move
 ```console
 user@laptop$ ls
 dir1 dir2 dir3
@@ -166,7 +196,7 @@ user@laptop$ ls
 dir1 dir3
 ```
 
-### Umbenennen
+### Example - Rename
 ```console
 user@laptop$ ls 
 dir1 dir2 dir3
@@ -176,9 +206,15 @@ dir2 dir3 verzeichnis
 ```
 
 ## cp
-kopiert Dateien. Es gibt zwei Parameter:
-- Name der zu kopierenden Datei
-- Name der Kopie (oder Name eines Verzeichnisses, welches die Kopie enthalten soll)
+copies files. It takes 2 parameters:
+- name of the file to be copied 
+- name of the new copy (or filepath)
+
+### Syntax
+```console
+```
+
+### Example
 
 ```console
 user@laptop$ ls
@@ -189,23 +225,31 @@ dir1
 ```
 
 ## chmod
-ändert Zugriffsrechte (change mode)
+changes the access rights (change mode)
+
+### Syntax
+```console
+```
+
+### Example
+
+```console
+```
 
 ## ln
-erzeugt einen **Link**. Normalerweise besteht eine Datei aus ihrem Namen und den Daten, die sie enthält. Ein Link ist ein reiner Dateiname ohne dazugehörige Daten. Er verweist also auf eine andere Datei, welche Daten enthält. 
-
-Links helfen dabei, Platz zu sparen, erleichtern die Pflege von Datenbeständen und verhindern die Nötigkeit von Kopien beim Verwalten. 
-
-Ein Link hat immer alle Zugriffsrechte gesetzt.
-
-Wenn als Linkname nur ein Verzeichnis angegeben wird, entsteht in diesem Verzeichnis ein Link mit demselben Namen wie die ursprüngliche Datei, auf die er verweist.
+creates a so-called **link**. Usually, a file consists of its name and the data its containing. 
+A link is a raw filename without any data. 
+It simply refers to a different file, which contains data. 
+Links can help saving space, simplify the care of data and prevent the need to make copies. 
+A link always has every access rights.
+When specifying a directory as a link name, it creates a link with the same name as the referred file in that directory
 
 ```console
 user@laptop$ ln file.txt linkedfile
 ```
 
 ## cat
-zeigt Inhalt einer Datei an. 
+prints content of a file 
 
 ```console
 user@laptop$ cat file.txt
@@ -213,17 +257,69 @@ user@laptop$ cat file.txt
 
 ## more
 
+### Syntax
+```console
+```
+
+### Example
+
+```console
+```
+
 ## less
+
+### Syntax
+```console
+```
+
+### Example
+
+```console
+```
 
 ## head
 
+### Syntax
+```console
+```
+
+### Example
+
+```console
+```
+
 ## tail
+
+### Syntax
+```console
+```
+
+### Example
+
+```console
+```
 
 ## cut
 
+### Syntax
+```console
+```
+
+### Example
+
+```console
+```
+
 ## file
 
-ermittelt den Typ einer Datei. Das System gibt eine Schätzung aus, was die genannte Datei enthalten könnte (nicht immer zutreffend)
+identifies the type of a file. 
+The system gives only an estimation of what the specified file may be (not always accurate)
+
+### Syntax
+```console
+```
+
+### Example
 
 ```console
 user@laptop$ file *
@@ -233,13 +329,58 @@ dir2: directory
 
 ## lp
 
+### Syntax
+```console
+```
+
+### Example
+
+```console
+```
+
 ## nano
+
+### Syntax
+```console
+```
+
+### Example
+
+```console
+```
 
 ## vi
 
+### Syntax
+```console
+```
+
+### Example
+
+```console
+```
+
 ## find
 
+### Syntax
+```console
+```
+
+### Example
+
+```console
+```
+
 ## grep
+
+### Syntax
+```console
+```
+
+### Example
+
+```console
+```
 
 ## split
 
@@ -260,7 +401,7 @@ user@laptop$ split myLargeFile.txt -l 10000
 
 ![](https://i.sstatic.net/1egGz.png)
 
-## Ausgabe umlenken
+## redirect output
 
 ## Processes
 
@@ -275,17 +416,17 @@ jobs
 
 ### cron
 
-## Shell Programmierung
+## Shell Programming
 
-### Variablen
+### Variables
 
-### Positionsparameter
+### Position Parameter
 
-### Spezialparameter
+### Special Parameter
 
-### Variablen mit Namen
+### Variables with names
 
-### Kontrollstrukturen
+### Control Structures
 
 ### Here Document
 
