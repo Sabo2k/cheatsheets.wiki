@@ -27,7 +27,7 @@ user@laptop$
 
 # Commands
 
-## whoami
+## 👤 whoami
 displays username
 
 ### Syntax
@@ -41,7 +41,7 @@ user@laptop$ whoami
 user
 ```
 
-## passwd
+## 🔐 passwd
 changes current password
 
 ### Syntax
@@ -102,7 +102,7 @@ dir1 dir2 dir3
 user@laptop$ cd dir1
 ```
 
-Mit ```cd``` oder ```cd ~``` kann man direkt zum ```HOME```-Verzeichnis navigieren. 
+With ```cd``` or ```cd ~``` you can go directly to your ```HOME```-directory. 
 
 ```console
 user@laptop$ cd
@@ -112,7 +112,7 @@ oder
 user@laptop$ cd ~
 ```
 
-## mkdir
+## 📂 mkdir
 creates a new directory
 
 ```console
@@ -131,7 +131,7 @@ user@laptop$ ls dir1
 dir2
 ```
 
-## rmdir
+## 🗑️ rmdir
 
 deletes a directory
 
@@ -144,7 +144,7 @@ deletes a directory
 ```console
 ```
 
-## touch
+## 📄 touch
 creates an empty file
 
 ### Syntax
@@ -157,7 +157,7 @@ creates an empty file
 user@laptop$ touch file.txt
 ```
 
-## rm
+## 🗑️ rm
 deletes a file
 
 ### Syntax
@@ -205,7 +205,7 @@ user@laptop$ ls
 dir2 dir3 verzeichnis
 ```
 
-## cp
+## 🗐 cp
 copies files. It takes 2 parameters:
 - name of the file to be copied 
 - name of the new copy (or filepath)
@@ -299,7 +299,7 @@ user@laptop$ cat file.txt
 ```console
 ```
 
-## cut
+## ✂️ cut
 
 ### Syntax
 ```console
@@ -360,7 +360,7 @@ dir2: directory
 ```console
 ```
 
-## find
+## 🔎 find
 
 ### Syntax
 ```console
@@ -382,7 +382,7 @@ dir2: directory
 ```console
 ```
 
-## split
+## ✂️ split
 
 ### Syntax
 splits a file into multiple files
